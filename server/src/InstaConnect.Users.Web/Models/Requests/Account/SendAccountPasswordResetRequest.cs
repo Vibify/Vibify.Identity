@@ -2,8 +2,8 @@
 
 namespace InstaConnect.Users.Web.Models.Requests.Account;
 
-public class DeleteAccountByIdRequestModel
+public class SendAccountPasswordResetRequest
 {
     [FromRoute]
-    public string Id { get; set; }
+    public string Email { get; set; }
 }

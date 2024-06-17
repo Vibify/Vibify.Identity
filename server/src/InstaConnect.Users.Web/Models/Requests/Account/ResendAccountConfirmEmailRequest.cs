@@ -2,7 +2,7 @@
 
 namespace InstaConnect.Users.Web.Models.Requests.Account;
 
-public class SendAccountPasswordResetRequestModel
+public class ResendAccountConfirmEmailRequest
 {
     [FromRoute]
     public string Email { get; set; }

@@ -1,6 +1,6 @@
-﻿namespace InstaConnect.Users.Business.Models;
+﻿namespace InstaConnect.Users.Web.Models.Response;
 
-public class AccountViewDTO
+public class AccountResponse
 {
     public string Type { get; set; }
 

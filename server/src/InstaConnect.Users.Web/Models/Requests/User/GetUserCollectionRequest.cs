@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace InstaConnect.Users.Web.Models.Requests.User;
 
-public class GetUserCollectionRequestModel : CollectionRequestModel
+public class GetUserCollectionRequest : CollectionRequest
 {
     [FromQuery(Name = "userName")]
     public string UserName { get; set; } = string.Empty;

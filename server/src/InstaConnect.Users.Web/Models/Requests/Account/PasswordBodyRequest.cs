@@ -1,6 +1,6 @@
 ﻿namespace InstaConnect.Users.Web.Models.Requests.Account;
 
-public class PasswordBodyRequestModel
+public class PasswordBodyRequest
 {
     public string Password { get; set; }
 

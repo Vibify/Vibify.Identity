@@ -2,8 +2,8 @@
 
 namespace InstaConnect.Users.Web.Models.Requests.User;
 
-public class GetUserByNameRequestModel
+public class GetUserDetailedByIdRequest
 {
     [FromRoute]
-    public string UserName { get; set; }
+    public string Id { get; set; }
 }

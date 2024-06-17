@@ -1,6 +1,6 @@
-﻿namespace InstaConnect.Users.Business.Models;
+﻿namespace InstaConnect.Users.Web.Models.Response;
 
-public class UserDetailedViewDTO
+public class UserDetailedResponse
 {
     public string Id { get; set; }
 

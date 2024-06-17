@@ -1,6 +1,6 @@
 ﻿namespace InstaConnect.Users.Web.Models.Requests.Account;
 
-public class RegisterAccountRequestModel
+public class RegisterAccountRequest
 {
     public string UserName { get; set; }
 

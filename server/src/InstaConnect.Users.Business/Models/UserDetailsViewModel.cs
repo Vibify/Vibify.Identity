@@ -1,6 +1,6 @@
 ﻿namespace InstaConnect.Users.Business.Models;
 
-public class UserDetailsViewDTO
+public class UserDetailsViewModel
 {
     public string Id { get; set; }
 }
