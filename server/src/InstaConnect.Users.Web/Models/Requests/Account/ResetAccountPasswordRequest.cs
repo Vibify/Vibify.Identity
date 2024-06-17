@@ -2,7 +2,7 @@
 
 namespace InstaConnect.Users.Web.Models.Requests.Account;
 
-public class ResetAccountPasswordRequestModel
+public class ResetAccountPasswordRequest
 {
     [FromRoute]
     public string UserId { get; set; }
@@ -11,5 +11,5 @@ public class ResetAccountPasswordRequestModel
     public string Token { get; set; }
 
     [FromBody]
-    public PasswordBodyRequestModel PasswordBodyRequestModel { get; set; }
+    public PasswordBodyRequest PasswordBodyRequestModel { get; set; }
 }

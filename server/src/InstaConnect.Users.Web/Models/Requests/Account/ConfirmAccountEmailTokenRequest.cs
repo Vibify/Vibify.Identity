@@ -2,7 +2,7 @@
 
 namespace InstaConnect.Users.Web.Models.Requests.Account;
 
-public class ConfirmAccountEmailTokenRequestModel
+public class ConfirmAccountEmailTokenRequest
 {
     [FromRoute]
     public string UserId { get; set; }

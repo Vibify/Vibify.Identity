@@ -2,7 +2,7 @@
 
 namespace InstaConnect.Users.Web.Models.Requests.User;
 
-public class GetUserDetailedByIdRequestModel
+public class GetUserByIdRequest
 {
     [FromRoute]
     public string Id { get; set; }
