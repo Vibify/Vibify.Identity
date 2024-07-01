@@ -2,6 +2,7 @@
 
 namespace InstaConnect.Identity.Business.Commands.Account.DeleteAccount;
 
-public class DeleteAccountCommand : ICommand
+public class DeleteCurrentAccountCommand : ICommand
 {
+    public string CurrentUserId { get; set; } = string.Empty;
 }

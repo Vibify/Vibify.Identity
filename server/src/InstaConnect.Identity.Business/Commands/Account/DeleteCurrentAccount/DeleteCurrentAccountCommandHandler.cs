@@ -8,32 +8,28 @@ using MassTransit;
 
 namespace InstaConnect.Identity.Business.Commands.Account.DeleteAccount;
 
-public class DeleteAccountCommandHandler : ICommandHandler<DeleteAccountCommand>
+public class DeleteCurrentAccountCommandHandler : ICommandHandler<DeleteCurrentAccountCommand>
 {
     private readonly IMapper _mapper;
     private readonly IUnitOfWork _unitOfWork;
     private readonly IUserRepository _userRepository;
     private readonly IPublishEndpoint _publishEndpoint;
-    private readonly ICurrentUserContext _currentUserContext;
 
-    public DeleteAccountCommandHandler(
+    public DeleteCurrentAccountCommandHandler(
         IMapper mapper,
         IUnitOfWork unitOfWork,
         IUserRepository userRepository,
-        IPublishEndpoint publishEndpoint,
-        ICurrentUserContext currentUserContext)
+        IPublishEndpoint publishEndpoint)
     {
         _mapper = mapper;
         _unitOfWork = unitOfWork;
         _userRepository = userRepository;
         _publishEndpoint = publishEndpoint;
-        _currentUserContext = currentUserContext;
     }
 
-    public async Task Handle(DeleteAccountCommand request, CancellationToken cancellationToken)
+    public async Task Handle(DeleteCurrentAccountCommand request, CancellationToken cancellationToken)
     {
-        var currentUserDetails = _currentUserContext.GetCurrentUserDetails();
-        var existingUser = await _userRepository.GetByIdAsync(currentUserDetails.Id, cancellationToken);
+        var existingUser = await _userRepository.GetByIdAsync(request.CurrentUserId, cancellationToken);
 
         if (existingUser == null)
         {

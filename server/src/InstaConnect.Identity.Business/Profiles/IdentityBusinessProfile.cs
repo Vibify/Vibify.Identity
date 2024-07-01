@@ -2,6 +2,7 @@
 using System.Security.Claims;
 using AutoMapper;
 using IdentityModel;
+using InstaConnect.Identity.Business.Commands.Account.DeleteAccount;
 using InstaConnect.Identity.Business.Commands.Account.EditAccount;
 using InstaConnect.Identity.Business.Commands.Account.RegisterAccount;
 using InstaConnect.Identity.Business.Models;
@@ -15,11 +16,11 @@ using InstaConnect.Shared.Data.Models.Filters;
 
 namespace InstaConnect.Identity.Business.Profiles;
 
-public class UsersBusinessProfile : Profile
+public class IdentityBusinessProfile : Profile
 {
-    public UsersBusinessProfile()
+    public IdentityBusinessProfile()
     {
-        // User
+        // Users
 
         CreateMap<GetAllFilteredUsersQuery, UserFilteredCollectionQuery>()
             .ConstructUsing(src =>
@@ -34,7 +35,8 @@ public class UsersBusinessProfile : Profile
 
         CreateMap<RegisterAccountCommand, User>();
 
-        CreateMap<EditAccountCommand, User>();
+        CreateMap<EditCurrentAccountCommand, User>()
+            .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.CurrentUserId));
 
         CreateMap<Token, AccountViewModel>();
 
