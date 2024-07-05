@@ -101,6 +101,10 @@ namespace InstaConnect.Identity.Data.Migrations
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("password_hash");
 
+                    b.Property<string>("ProfileImage")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("profile_image");
+
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2")
                         .HasColumnName("updated_at");
