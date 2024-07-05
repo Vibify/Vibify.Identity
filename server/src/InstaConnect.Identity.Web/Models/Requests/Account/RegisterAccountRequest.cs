@@ -5,6 +5,6 @@ namespace InstaConnect.Identity.Web.Models.Requests.Account;
 
 public class RegisterAccountRequest
 {
-    [FromBody]
+    [FromForm]
     public RegisterAccountBindingModel RegisterAccountBindingModel { get; set; } = new();
 }
