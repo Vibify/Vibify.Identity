@@ -4,9 +4,9 @@ using InstaConnect.Shared.Data.Repositories;
 
 namespace InstaConnect.Identity.Data.Repositories;
 
-internal class UserClaimRepository : BaseReadRepository<UserClaim>, IUserClaimRepository
+internal class UserClaimWriteRepository : BaseWriteRepository<UserClaim>, IUserClaimWriteRepository
 {
-    public UserClaimRepository(IdentityContext identityContext) : base(identityContext)
+    public UserClaimWriteRepository(IdentityContext identityContext) : base(identityContext)
     {
     }
 }

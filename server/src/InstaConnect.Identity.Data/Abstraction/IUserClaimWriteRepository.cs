@@ -2,6 +2,6 @@
 using InstaConnect.Shared.Data.Abstract;
 
 namespace InstaConnect.Identity.Data.Abstraction;
-public interface IUserClaimRepository : IBaseReadRepository<UserClaim>
+public interface IUserClaimWriteRepository : IBaseWriteRepository<UserClaim>
 {
 }
