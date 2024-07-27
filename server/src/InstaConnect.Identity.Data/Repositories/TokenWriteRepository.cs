@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace InstaConnect.Identity.Data.Repositories;
 
-internal class TokenRepository : BaseReadRepository<Token>, ITokenRepository
+internal class TokenWriteRepository : BaseWriteRepository<Token>, ITokenWriteRepository
 {
     private readonly IdentityContext _identityContext;
 
-    public TokenRepository(IdentityContext identityContext) : base(identityContext)
+    public TokenWriteRepository(IdentityContext identityContext) : base(identityContext)
     {
         _identityContext = identityContext;
     }

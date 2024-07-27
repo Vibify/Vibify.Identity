@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace InstaConnect.Identity.Data.Repositories;
 
-internal class UserRepository : BaseReadRepository<User>, IUserRepository
+internal class UserWriteRepository : BaseWriteRepository<User>, IUserWriteRepository
 {
     private readonly IdentityContext _identityContext;
 
-    public UserRepository(IdentityContext identityContext) : base(identityContext)
+    public UserWriteRepository(IdentityContext identityContext) : base(identityContext)
     {
         _identityContext = identityContext;
     }
