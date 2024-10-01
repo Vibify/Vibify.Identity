@@ -1,4 +1,4 @@
-﻿namespace InstaConnect.Identity.Business.Features.Users.Utilities;
+﻿namespace InstaConnect.Identity.Common.Features.Users.Utilities;
 
 public class UserBusinessConfigurations
 {
