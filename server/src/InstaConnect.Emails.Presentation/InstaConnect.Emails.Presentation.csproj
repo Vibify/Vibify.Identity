@@ -15,8 +15,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Shared\InstaConnect.Shared.Web\InstaConnect.Shared.Web.csproj" />
-    <ProjectReference Include="..\InstaConnect.Emails.Business\InstaConnect.Emails.Business.csproj" />
+    <ProjectReference Include="..\..\Shared\InstaConnect.Shared.Presentation\InstaConnect.Shared.Presentation.csproj" />
+    <ProjectReference Include="..\InstaConnect.Emails.Application\InstaConnect.Emails.Application.csproj" />
+    <ProjectReference Include="..\InstaConnect.Emails.Infrastructure\InstaConnect.Emails.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

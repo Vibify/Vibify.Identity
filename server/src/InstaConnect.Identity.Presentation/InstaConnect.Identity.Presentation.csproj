@@ -22,17 +22,18 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Shared\InstaConnect.Shared.Web\InstaConnect.Shared.Web.csproj" />
-    <ProjectReference Include="..\InstaConnect.Identity.Business\InstaConnect.Identity.Business.csproj" />
+    <ProjectReference Include="..\..\Shared\InstaConnect.Shared.Presentation\InstaConnect.Shared.Presentation.csproj" />
+    <ProjectReference Include="..\InstaConnect.Identity.Application\InstaConnect.Identity.Application.csproj" />
     <ProjectReference Include="..\InstaConnect.Identity.Common\InstaConnect.Identity.Common.csproj" />
+    <ProjectReference Include="..\InstaConnect.Identity.Infrastructure\InstaConnect.Identity.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>
   	<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
-  	  <_Parameter1>InstaConnect.Identity.Web.UnitTests</_Parameter1>
+  	  <_Parameter1>InstaConnect.Identity.Presentation.UnitTests</_Parameter1>
   	</AssemblyAttribute>
   	<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
-  	  <_Parameter1>InstaConnect.Identity.Web.FunctionalTests</_Parameter1>
+  	  <_Parameter1>InstaConnect.Identity.Presentation.FunctionalTests</_Parameter1>
   	</AssemblyAttribute>
   </ItemGroup>
 
