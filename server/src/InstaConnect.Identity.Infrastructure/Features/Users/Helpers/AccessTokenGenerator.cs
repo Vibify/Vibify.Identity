@@ -6,7 +6,7 @@ using InstaConnect.Shared.Data.Models.Options;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 
-namespace InstaConnect.Identity.Business.Features.Users.Helpers;
+namespace InstaConnect.Identity.Infrastructure.Features.Users.Helpers;
 
 internal class AccessTokenGenerator : IAccessTokenGenerator
 {

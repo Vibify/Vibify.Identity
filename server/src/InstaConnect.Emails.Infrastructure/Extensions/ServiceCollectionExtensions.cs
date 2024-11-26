@@ -1,5 +1,6 @@
 ﻿using InstaConnect.Emails.Business.Features.Emails.Extensions;
 using InstaConnect.Shared.Business.Extensions;
+using InstaConnect.Shared.Data.Extensions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -15,7 +16,8 @@ public static class ServiceCollectionExtensions
             .AddEmailServices(configuration);
 
         serviceCollection
-            .AddMessageBroker(configuration, currentAssembly);
+            .AddMessageBroker(configuration, currentAssembly)
+            .AddJwtBearer(configuration);
 
         return serviceCollection;
     }

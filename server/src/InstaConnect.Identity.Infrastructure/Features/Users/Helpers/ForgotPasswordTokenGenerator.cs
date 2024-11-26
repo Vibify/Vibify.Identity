@@ -3,7 +3,7 @@ using InstaConnect.Identity.Business.Features.Users.Models;
 using InstaConnect.Identity.Data.Features.ForgotPasswordTokens.Models.Options;
 using Microsoft.Extensions.Options;
 
-namespace InstaConnect.Identity.Business.Features.Users.Helpers;
+namespace InstaConnect.Identity.Infrastructure.Features.Users.Helpers;
 
 internal class ForgotPasswordTokenGenerator : IForgotPasswordTokenGenerator
 {

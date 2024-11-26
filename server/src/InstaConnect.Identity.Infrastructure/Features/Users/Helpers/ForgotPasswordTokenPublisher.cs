@@ -5,7 +5,7 @@ using InstaConnect.Identity.Data.Features.ForgotPasswordTokens.Models.Entitites;
 using InstaConnect.Shared.Business.Abstractions;
 using InstaConnect.Shared.Business.Contracts.Emails;
 
-namespace InstaConnect.Identity.Business.Features.Users.Helpers;
+namespace InstaConnect.Identity.Infrastructure.Features.Users.Helpers;
 
 internal class ForgotPasswordTokenPublisher : IForgotPasswordTokenPublisher
 {
