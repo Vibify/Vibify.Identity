@@ -1,4 +1,5 @@
-﻿using InstaConnect.Identity.Common.Features.Users.Utilities;
+﻿using InstaConnect.Identity.Application.Features.Users.Utilities;
+using InstaConnect.Identity.Common.Features.Users.Utilities;
 using InstaConnect.Identity.Domain.Features.EmailConfirmationTokens.Abstractions;
 using InstaConnect.Identity.Domain.Features.EmailConfirmationTokens.Models.Entitites;
 using InstaConnect.Identity.Domain.Features.ForgotPasswordTokens.Abstractions;
@@ -10,20 +11,38 @@ using InstaConnect.Identity.Domain.Features.Users.Models.Entitites;
 using InstaConnect.Identity.Infrastructure;
 using InstaConnect.Identity.Infrastructure.Features.EmailConfirmationTokens.Models.Options;
 using InstaConnect.Identity.Infrastructure.Features.ForgotPasswordTokens.Models.Options;
+using InstaConnect.Identity.Presentation.FunctionalTests.Features.Users.Abstractions;
 using InstaConnect.Identity.Presentation.FunctionalTests.Utilities;
 using InstaConnect.Shared.Application.Abstractions;
 using InstaConnect.Shared.Common.Utilities;
 using InstaConnect.Shared.Presentation.FunctionalTests.Utilities;
+using InstaConnect.Users.Presentation.FunctionalTests.Features.Users.Helpers;
+using MassTransit.Testing;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 
 namespace InstaConnect.Identity.Presentation.FunctionalTests.Features.Users.Utilities;
 
-public abstract class BaseUserFunctionalTest : BaseSharedFunctionalTest, IClassFixture<FunctionalTestWebAppFactory>, IAsyncLifetime
+public abstract class BaseUserFunctionalTest : IClassFixture<FunctionalTestWebAppFactory>, IAsyncLifetime
 {
-    private const string API_ROUTE = "api/v1/users";
+    protected CancellationToken CancellationToken { get; }
 
+    protected IServiceScope ServiceScope { get; }
+
+    protected IUsersClient UsersClient { get; }
+
+    protected ITestHarness TestHarness
+    {
+        get
+        {
+            var serviceScope = ServiceScope.ServiceProvider.CreateScope();
+            var testHarness = serviceScope.ServiceProvider.GetTestHarness();
+
+            return testHarness;
+        }
+    }
 
     protected ICacheHandler CacheHandler
     {
@@ -62,142 +81,83 @@ public abstract class BaseUserFunctionalTest : BaseSharedFunctionalTest, IClassF
 
     protected IJsonConverter JsonConverter { get; }
 
-    protected EmailConfirmationOptions EmailConfirmationOptions { get; }
-
-    protected ForgotPasswordOptions ForgotPasswordOptions { get; }
-
-    protected BaseUserFunctionalTest(FunctionalTestWebAppFactory functionalTestWebAppFactory) : base(
-        functionalTestWebAppFactory.CreateClient(),
-        functionalTestWebAppFactory.Services.CreateScope(),
-        API_ROUTE)
+    protected BaseUserFunctionalTest(FunctionalTestWebAppFactory functionalTestWebAppFactory)
     {
+        ServiceScope = functionalTestWebAppFactory.Services.CreateScope();
+        CancellationToken = new();
+        UsersClient = new UsersClient(functionalTestWebAppFactory.CreateClient());
         PasswordHasher = ServiceScope.ServiceProvider.GetRequiredService<IPasswordHasher>();
         JsonConverter = ServiceScope.ServiceProvider.GetRequiredService<IJsonConverter>();
-        EmailConfirmationOptions = ServiceScope.ServiceProvider.GetRequiredService<IOptions<EmailConfirmationOptions>>().Value;
-        ForgotPasswordOptions = ServiceScope.ServiceProvider.GetRequiredService<IOptions<ForgotPasswordOptions>>().Value;
     }
 
-    protected async Task<string> CreateUserAsync(bool isEmailConfirmed, CancellationToken cancellationToken)
+    protected async Task<UserClaim> CreateUserClaimAsync(CancellationToken cancellationToken)
     {
-        var passwordHasher = ServiceScope.ServiceProvider.GetRequiredService<IPasswordHasher>();
-        var passwordHash = passwordHasher.Hash(UserTestUtilities.ValidPassword).PasswordHash;
+        var user = await CreateUserAsync(cancellationToken);
 
-        var user = new User(
-            UserTestUtilities.ValidFirstName,
-            UserTestUtilities.ValidLastName,
-            UserTestUtilities.ValidEmail,
-            UserTestUtilities.ValidName,
-            passwordHash,
-            UserTestUtilities.ValidProfileImage)
-        {
-            IsEmailConfirmed = isEmailConfirmed,
-        };
-
-        var unitOfWork = ServiceScope.ServiceProvider.GetRequiredService<IUnitOfWork>();
-        var userWriteRepository = ServiceScope.ServiceProvider.GetRequiredService<IUserWriteRepository>();
-
-        userWriteRepository.Add(user);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
-
-        return user.Id;
-    }
-
-    protected async Task<string> CreateUserAsync(string email, string name, bool isEmailConfirmed, CancellationToken cancellationToken)
-    {
-        var passwordHasher = ServiceScope.ServiceProvider.GetRequiredService<IPasswordHasher>();
-        var passwordHash = passwordHasher.Hash(UserTestUtilities.ValidPassword).PasswordHash;
-
-        var user = new User(
-            UserTestUtilities.ValidFirstName,
-            UserTestUtilities.ValidLastName,
-            email,
-            name,
-            passwordHash,
-            UserTestUtilities.ValidProfileImage)
-        {
-            IsEmailConfirmed = isEmailConfirmed,
-        };
-
-        var unitOfWork = ServiceScope.ServiceProvider.GetRequiredService<IUnitOfWork>();
-        var userWriteRepository = ServiceScope.ServiceProvider.GetRequiredService<IUserWriteRepository>();
-
-        userWriteRepository.Add(user);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
-
-        return user.Id;
-    }
-
-    protected async Task<string> CreateUserAsync(CancellationToken cancellationToken)
-    {
-        var passwordHasher = ServiceScope.ServiceProvider.GetRequiredService<IPasswordHasher>();
-        var passwordHash = passwordHasher.Hash(UserTestUtilities.ValidPassword).PasswordHash;
-
-        var user = new User(
-            UserTestUtilities.ValidFirstName,
-            UserTestUtilities.ValidLastName,
-            UserTestUtilities.ValidEmail,
-            UserTestUtilities.ValidName,
-            passwordHash,
-            UserTestUtilities.ValidProfileImage)
-        {
-            IsEmailConfirmed = true,
-        };
-
-        var unitOfWork = ServiceScope.ServiceProvider.GetRequiredService<IUnitOfWork>();
-        var userWriteRepository = ServiceScope.ServiceProvider.GetRequiredService<IUserWriteRepository>();
-
-        userWriteRepository.Add(user);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
-
-        return user.Id;
-    }
-
-    protected async Task<string> CreateEmailConfirmationTokenAsync(string userId, DateTime validUntil, CancellationToken cancellationToken)
-    {
-        var emailConfirmationToken = new EmailConfirmationToken(
-            UserTestUtilities.ValidEmailConfirmationTokenValue,
-            validUntil,
-            userId);
-
-        var unitOfWork = ServiceScope.ServiceProvider.GetRequiredService<IUnitOfWork>();
-        var emailConfirmationTokenWriteRepository = ServiceScope.ServiceProvider.GetRequiredService<IEmailConfirmationTokenWriteRepository>();
-
-        emailConfirmationTokenWriteRepository.Add(emailConfirmationToken);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
-
-        return emailConfirmationToken.Value;
-    }
-
-    protected async Task<string> CreateForgotPasswordTokenAsync(string userId, DateTime validUntil, CancellationToken cancellationToken)
-    {
-        var forgotPasswordToken = new ForgotPasswordToken(
-            UserTestUtilities.ValidEmailConfirmationTokenValue,
-            validUntil,
-            userId);
-
-        var unitOfWork = ServiceScope.ServiceProvider.GetRequiredService<IUnitOfWork>();
-        var forgotPasswordTokenWriteRepository = ServiceScope.ServiceProvider.GetRequiredService<IForgotPasswordTokenWriteRepository>();
-
-        forgotPasswordTokenWriteRepository.Add(forgotPasswordToken);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
-
-        return forgotPasswordToken.Value;
-    }
-
-    protected async Task<string> CreateUserClaimAsync(string userId, CancellationToken cancellationToken)
-    {
         var userClaim = new UserClaim(
             AppClaims.Admin,
             AppClaims.Admin,
-            userId);
+            user);
 
-        var unitOfWork = ServiceScope.ServiceProvider.GetRequiredService<IUnitOfWork>();
         var userClaimWriteRepository = ServiceScope.ServiceProvider.GetRequiredService<IUserClaimWriteRepository>();
+        var unitOfWork = ServiceScope.ServiceProvider.GetRequiredService<IUnitOfWork>();
 
         userClaimWriteRepository.Add(userClaim);
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return userClaim.Value;
+        return userClaim;
+    }
+
+    protected async Task<User> CreateUserAsync(CancellationToken cancellationToken)
+    {
+        var passwordHasher = ServiceScope.ServiceProvider.GetRequiredService<IPasswordHasher>();
+        var passwordHash = passwordHasher.Hash(UserTestUtilities.ValidPassword).PasswordHash;
+
+        var user = new User(
+            SharedTestUtilities.GetAverageString(UserConfigurations.FirstNameMaxLength, UserConfigurations.FirstNameMinLength),
+            SharedTestUtilities.GetAverageString(UserConfigurations.LastNameMaxLength, UserConfigurations.LastNameMinLength),
+            SharedTestUtilities.GetAverageString(UserConfigurations.EmailMaxLength, UserConfigurations.EmailMinLength),
+            SharedTestUtilities.GetAverageString(UserConfigurations.NameMaxLength, UserConfigurations.NameMinLength),
+            passwordHash,
+            UserTestUtilities.ValidProfileImage)
+        {
+            IsEmailConfirmed = true
+        };
+
+        var userClaim = new UserClaim(
+            AppClaims.Admin,
+            AppClaims.Admin,
+            user);
+
+        var userWriteRepository = ServiceScope.ServiceProvider.GetRequiredService<IUserWriteRepository>();
+        var unitOfWork = ServiceScope.ServiceProvider.GetRequiredService<IUnitOfWork>();
+
+        userWriteRepository.Add(user);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        return user;
+    }
+
+    protected async Task<User> CreateUserWithUnconfirmedEmailAsync(CancellationToken cancellationToken)
+    {
+        var passwordHasher = ServiceScope.ServiceProvider.GetRequiredService<IPasswordHasher>();
+        var passwordHash = passwordHasher.Hash(UserTestUtilities.ValidPassword).PasswordHash;
+
+        var user = new User(
+            SharedTestUtilities.GetAverageString(UserConfigurations.FirstNameMaxLength, UserConfigurations.FirstNameMinLength),
+            SharedTestUtilities.GetAverageString(UserConfigurations.LastNameMaxLength, UserConfigurations.LastNameMinLength),
+            SharedTestUtilities.GetAverageString(UserConfigurations.EmailMaxLength, UserConfigurations.EmailMinLength),
+            SharedTestUtilities.GetAverageString(UserConfigurations.NameMaxLength, UserConfigurations.NameMinLength),
+            passwordHash,
+            UserTestUtilities.ValidProfileImage);
+
+        var userWriteRepository = ServiceScope.ServiceProvider.GetRequiredService<IUserWriteRepository>();
+        var unitOfWork = ServiceScope.ServiceProvider.GetRequiredService<IUnitOfWork>();
+
+        userWriteRepository.Add(user);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        return user;
     }
 
     public async Task InitializeAsync()
@@ -213,6 +173,7 @@ public abstract class BaseUserFunctionalTest : BaseSharedFunctionalTest, IClassF
     private async Task EnsureDatabaseIsEmptyAsync()
     {
         var dbContext = ServiceScope.ServiceProvider.GetRequiredService<IdentityContext>();
+        var distibutedCache = ServiceScope.ServiceProvider.GetRequiredService<IDistributedCache>();
 
         if (await dbContext.EmailConfirmationTokens.AnyAsync(CancellationToken))
         {
@@ -232,6 +193,16 @@ public abstract class BaseUserFunctionalTest : BaseSharedFunctionalTest, IClassF
         if (await dbContext.Users.AnyAsync(CancellationToken))
         {
             await dbContext.Users.ExecuteDeleteAsync(CancellationToken);
+        }
+
+        if (await distibutedCache.GetAsync(UserCacheKeys.GetCurrentUser) != null)
+        {
+            await distibutedCache.RemoveAsync(UserCacheKeys.GetCurrentUser);
+        }
+
+        if (await distibutedCache.GetAsync(UserCacheKeys.GetCurrentDetailedUser) != null)
+        {
+            await distibutedCache.RemoveAsync(UserCacheKeys.GetCurrentDetailedUser);
         }
     }
 }
