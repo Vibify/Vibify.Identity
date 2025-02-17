@@ -1,18 +1,18 @@
-﻿using InstaConnect.Identity.Domain.Features.Users.Models.Entitites;
+﻿using InstaConnect.Identity.Domain.Features.Users.Models.Entities;
 using InstaConnect.Shared.Domain.Models.Base;
 
-namespace InstaConnect.Identity.Domain.Features.ForgotPasswordTokens.Models.Entitites;
+namespace InstaConnect.Identity.Domain.Features.EmailConfirmationTokens.Models.Entities;
 
-public class ForgotPasswordToken : BaseEntity
+public class EmailConfirmationToken : BaseEntity
 {
-    public ForgotPasswordToken(string value, DateTime validUntil, string userId)
+    public EmailConfirmationToken(string value, DateTime validUntil, string userId)
     {
         Value = value;
         ValidUntil = validUntil;
         UserId = userId;
     }
 
-    public ForgotPasswordToken(string value, DateTime validUntil, User user)
+    public EmailConfirmationToken(string value, DateTime validUntil, User user)
     {
         Value = value;
         ValidUntil = validUntil;
