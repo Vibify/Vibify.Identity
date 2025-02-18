@@ -1,7 +1,6 @@
-﻿using InstaConnect.Identity.Domain.Features.Users.Models.Entitites;
-using InstaConnect.Shared.Domain.Models.Base;
+﻿using InstaConnect.Identity.Domain.Features.Users.Models.Entities;
 
-namespace InstaConnect.Identity.Domain.Features.UserClaims.Models.Entitites;
+namespace InstaConnect.Identity.Domain.Features.UserClaims.Models.Entities;
 
 public class UserClaim : BaseEntity
 {

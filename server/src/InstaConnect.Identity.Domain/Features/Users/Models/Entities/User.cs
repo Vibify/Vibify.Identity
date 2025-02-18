@@ -1,9 +1,8 @@
-﻿using InstaConnect.Identity.Domain.Features.EmailConfirmationTokens.Models.Entitites;
-using InstaConnect.Identity.Domain.Features.ForgotPasswordTokens.Models.Entitites;
-using InstaConnect.Identity.Domain.Features.UserClaims.Models.Entitites;
-using InstaConnect.Shared.Domain.Models.Base;
+﻿using InstaConnect.Identity.Domain.Features.EmailConfirmationTokens.Models.Entities;
+using InstaConnect.Identity.Domain.Features.ForgotPasswordTokens.Models.Entities;
+using InstaConnect.Identity.Domain.Features.UserClaims.Models.Entities;
 
-namespace InstaConnect.Identity.Domain.Features.Users.Models.Entitites;
+namespace InstaConnect.Identity.Domain.Features.Users.Models.Entities;
 
 public class User : BaseEntity
 {
@@ -35,7 +34,7 @@ public class User : BaseEntity
 
     public string? ProfileImage { get; set; }
 
-    public bool IsEmailConfirmed { get; set; } = false;
+    public bool IsEmailConfirmed { get; set; }
 
     public ICollection<ForgotPasswordToken> ForgotPasswordTokens { get; set; } = [];
 
