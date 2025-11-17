@@ -1,5 +1,5 @@
 ﻿namespace InstaConnect.Identity.Application.Features.Users.Models;
 
-public record UserQueryPagination(
+public record UserPaginationQueryRequest(
     int Page,
     int PageSize);

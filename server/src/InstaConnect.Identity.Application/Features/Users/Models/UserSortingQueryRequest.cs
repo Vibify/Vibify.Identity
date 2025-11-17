@@ -2,6 +2,6 @@
 
 namespace InstaConnect.Identity.Application.Features.Users.Models;
 
-public record UserQuerySorting(
+public record UserSortingQueryRequest(
     CommonSortOrder Order,
     UserSortProperty Property);
