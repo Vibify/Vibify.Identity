@@ -1,2 +1,2 @@
 ﻿namespace InstaConnect.Identity.Application.Features.RefreshTokens.Models;
-public record RefreshTokenIdPayload(UserIdPayload Id, string Value);
+public record RefreshTokenIdCommandResponse(string Id, string Value);
