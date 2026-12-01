@@ -3,27 +3,24 @@ using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Identity.Application.Features.UserClaims.Commands.Add;
 using InstaConnect.Identity.Application.Features.Users.Commands.Add;
 using InstaConnect.Identity.Domain.Features.Users.Abstractions;
-using InstaConnect.Identity.Infrastructure.Features.Common.Abstractions;
 using InstaConnect.Identity.Infrastructure.Features.Common.Models.Options;
 
-using Microsoft.Extensions.Options;
+namespace InstaConnect.Identity.Infrastructure.Features.Users.Helpers.Collections;
 
-namespace InstaConnect.Identity.Infrastructure.Features.Common.Helpers;
-
-internal class IdentityDatabaseSeeder : IIdentityDatabaseSeeder
+internal class UserCollectionSeeder : IMongoDbCollectionSeeder
 {
 	private readonly AdminOptions _adminOptions;
 	private readonly IApplicationSender _sender;
 	private readonly IUserCommandRepository _repository;
 
-	public IdentityDatabaseSeeder(
-		IOptions<AdminOptions> adminOptions,
+	public UserCollectionSeeder(
+		AdminOptions adminOptions,
 		IApplicationSender sender,
 		IUserCommandRepository repository)
 	{
-		_adminOptions = adminOptions.Value;
 		_sender = sender;
 		_repository = repository;
+		_adminOptions = adminOptions;
 	}
 
 	public async Task SeedAsync(CancellationToken cancellationToken)
