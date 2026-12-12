@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Http;
 
 namespace InstaConnect.Identity.Presentation.Tests.Features.Users.Builders;
 
-public class UpdateCurrentUserApiRequestBuilder
+public class UpdateUserApiRequestBuilder
 {
 	private string _id;
 	private string _name;
@@ -13,7 +13,7 @@ public class UpdateCurrentUserApiRequestBuilder
 	private string _email;
 	private IFormFile? _profileImage;
 
-	public UpdateCurrentUserApiRequestBuilder(User user)
+	public UpdateUserApiRequestBuilder(User user)
 	{
 		_id = user.Id.Id;
 		_name = UserDataFaker.GetName();
@@ -23,70 +23,70 @@ public class UpdateCurrentUserApiRequestBuilder
 		_profileImage = UserDataFaker.GetProfileImage();
 	}
 
-	public UpdateCurrentUserApiRequestBuilder WithId(UserId id, IStringTransformer? transformer = null)
+	public UpdateUserApiRequestBuilder WithId(UserId id, IStringTransformer? transformer = null)
 	{
 		_id = transformer.TryTransform(id.Id);
 
 		return this;
 	}
 
-	public UpdateCurrentUserApiRequestBuilder WithId(IStringTransformer transformer)
+	public UpdateUserApiRequestBuilder WithId(IStringTransformer transformer)
 	{
 		_id = transformer.Transform(_id);
 
 		return this;
 	}
 
-	public UpdateCurrentUserApiRequestBuilder WithName(Name name, IStringTransformer? transformer = null)
+	public UpdateUserApiRequestBuilder WithName(Name name, IStringTransformer? transformer = null)
 	{
 		_name = transformer.TryTransform(name.Value);
 
 		return this;
 	}
 
-	public UpdateCurrentUserApiRequestBuilder WithName(IStringTransformer transformer)
+	public UpdateUserApiRequestBuilder WithName(IStringTransformer transformer)
 	{
 		_name = transformer.Transform(_name);
 
 		return this;
 	}
 
-	public UpdateCurrentUserApiRequestBuilder WithFirstName(IStringTransformer transformer)
+	public UpdateUserApiRequestBuilder WithFirstName(IStringTransformer transformer)
 	{
 		_firstName = transformer.Transform(_firstName);
 
 		return this;
 	}
 
-	public UpdateCurrentUserApiRequestBuilder WithLastName(IStringTransformer transformer)
+	public UpdateUserApiRequestBuilder WithLastName(IStringTransformer transformer)
 	{
 		_lastName = transformer.Transform(_lastName);
 
 		return this;
 	}
 
-	public UpdateCurrentUserApiRequestBuilder WithEmail(Email email, IStringTransformer? transformer = null)
+	public UpdateUserApiRequestBuilder WithEmail(Email email, IStringTransformer? transformer = null)
 	{
 		_email = transformer.TryTransform(email.Value);
 
 		return this;
 	}
 
-	public UpdateCurrentUserApiRequestBuilder WithEmail(IStringTransformer transformer)
+	public UpdateUserApiRequestBuilder WithEmail(IStringTransformer transformer)
 	{
 		_email = transformer.Transform(_email);
 
 		return this;
 	}
 
-	public UpdateCurrentUserApiRequestBuilder WithProfileImage(IFormFileTransformer transformer)
+	public UpdateUserApiRequestBuilder WithProfileImage(IFormFileTransformer transformer)
 	{
 		_profileImage = transformer.Transform(_profileImage);
 
 		return this;
 	}
 
-	public UpdateCurrentUserApiRequest Build()
+	public UpdateUserApiRequest Build()
 	{
 		return new(_id, new(_name, _firstName, _lastName, _email, _profileImage));
 	}

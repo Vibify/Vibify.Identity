@@ -7,13 +7,13 @@ using InstaConnect.Identity.Tests.Features.Users.DataAttributes.ProfileImage;
 
 namespace InstaConnect.Identity.Presentation.Tests.Integration.Features.Users.Controllers;
 
-public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationCommandIntegrationTest
+public class UpdateUserControllerIntegrationTests : BaseUserPresentationCommandIntegrationTest
 {
-	private readonly UpdateCurrentUserApiRequestBuilderFactory _requestBuilderFactory;
-	private readonly UpdateCurrentUserApiRequestBuilder _requestBuilder;
-	private readonly UpdateCurrentUserApiRequest _request;
+	private readonly UpdateUserApiRequestBuilderFactory _requestBuilderFactory;
+	private readonly UpdateUserApiRequestBuilder _requestBuilder;
+	private readonly UpdateUserApiRequest _request;
 
-	public UpdateCurrentUserControllerIntegrationTests(IdentityWebApplicationFactory webApplicationFactory)
+	public UpdateUserControllerIntegrationTests(IdentityWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
@@ -40,7 +40,7 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	[UserIdEmptyWithMessageData]
 	[UserIdTooShortWithMessageData]
 	[UserIdTooLongWithMessageData]
-	public async Task UpdateCurrentAsync_ShouldThrowValidationException_WhenIdIsInvalid(
+	public async Task UpdateAsync_ShouldThrowValidationException_WhenIdIsInvalid(
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
@@ -56,7 +56,7 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	[UserNameEmptyWithMessageData]
 	[UserNameTooShortWithMessageData]
 	[UserNameTooLongWithMessageData]
-	public async Task UpdateCurrentAsync_ShouldThrowValidationException_WhenNameIsInvalid(
+	public async Task UpdateAsync_ShouldThrowValidationException_WhenNameIsInvalid(
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
@@ -72,7 +72,7 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	[UserFirstNameEmptyWithMessageData]
 	[UserFirstNameTooShortWithMessageData]
 	[UserFirstNameTooLongWithMessageData]
-	public async Task UpdateCurrentAsync_ShouldThrowValidationException_WhenFirstNameIsInvalid(
+	public async Task UpdateAsync_ShouldThrowValidationException_WhenFirstNameIsInvalid(
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
@@ -88,7 +88,7 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	[UserLastNameEmptyWithMessageData]
 	[UserLastNameTooShortWithMessageData]
 	[UserLastNameTooLongWithMessageData]
-	public async Task UpdateCurrentAsync_ShouldThrowValidationException_WhenLastNameIsInvalid(
+	public async Task UpdateAsync_ShouldThrowValidationException_WhenLastNameIsInvalid(
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
@@ -105,7 +105,7 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	[UserEmailTooShortWithMessageData]
 	[UserEmailTooLongWithMessageData]
 	[UserEmailInvalidWithMessageData]
-	public async Task UpdateCurrentAsync_ShouldThrowValidationException_WhenEmailIsInvalid(
+	public async Task UpdateAsync_ShouldThrowValidationException_WhenEmailIsInvalid(
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
@@ -119,7 +119,7 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	[Theory]
 	[UserProfileImageTooLargeWithMessageData]
 	[UserProfileImageInvalidContentTypeWithMessageData]
-	public async Task UpdateCurrentAsync_ShouldThrowValidationException_WhenProfileImageIsInvalid(
+	public async Task UpdateAsync_ShouldThrowValidationException_WhenProfileImageIsInvalid(
 		IFormFileTransformer transformer, IFormFileMessageTransformer messageTransformer)
 	{
 		// Arrange
@@ -131,7 +131,7 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldThrowUserNotFoundException_WhenUserNotFound()
+	public async Task UpdateAsync_ShouldThrowUserNotFoundException_WhenUserNotFound()
 	{
 		// Arrange
 		await ServiceScope.DeleteAsync(User, CancellationToken);
@@ -141,7 +141,7 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldThrowUserEmailAlreadyTakenException_WhenUserEmailAlreadyTaken()
+	public async Task UpdateAsync_ShouldThrowUserEmailAlreadyTakenException_WhenUserEmailAlreadyTaken()
 	{
 		// Arrange
 		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
@@ -154,7 +154,7 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldThrowUserEmailAlreadyTakenException_WhenUserEmailAlreadyTakenAndEmailIsInvalid(
+	public async Task UpdateAsync_ShouldThrowUserEmailAlreadyTakenException_WhenUserEmailAlreadyTakenAndEmailIsInvalid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -167,7 +167,7 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldThrowUserNameAlreadyTakenException_WhenUserNameAlreadyTaken()
+	public async Task UpdateAsync_ShouldThrowUserNameAlreadyTakenException_WhenUserNameAlreadyTaken()
 	{
 		// Arrange
 		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
@@ -180,7 +180,7 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldThrowUserNameAlreadyTakenException_WhenUserNameAlreadyTakenAndNameIsInvalid(
+	public async Task UpdateAsync_ShouldThrowUserNameAlreadyTakenException_WhenUserNameAlreadyTakenAndNameIsInvalid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -193,10 +193,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldReturnOkStatusCode_WhenRequestIsValid()
+	public async Task UpdateAsync_ShouldReturnOkStatusCode_WhenRequestIsValid()
 	{
 		// Act
-		var response = await Controller.UpdateCurrentAsync(_request, CancellationToken);
+		var response = await Controller.UpdateAsync(_request, CancellationToken);
 
 		// Assert
 		response.ShouldBeActionResultWithOkStatusCode();
@@ -204,14 +204,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldReturnOkStatusCode_WhenRequestAndIdAreValid(
+	public async Task UpdateAsync_ShouldReturnOkStatusCode_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 
 		// Assert
 		response.ShouldBeActionResultWithOkStatusCode();
@@ -219,27 +219,27 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldReturnOkStatusCode_WhenRequestAndNameAreValid(
+	public async Task UpdateAsync_ShouldReturnOkStatusCode_WhenRequestAndNameAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 
 		// Assert
 		response.ShouldBeActionResultWithOkStatusCode();
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldReturnOkStatusCode_WhenRequestAndNameHasNotChanged()
+	public async Task UpdateAsync_ShouldReturnOkStatusCode_WhenRequestAndNameHasNotChanged()
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 
 		// Assert
 		response.ShouldBeActionResultWithOkStatusCode();
@@ -247,14 +247,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldReturnOkStatusCode_WhenRequestAndNameIsValidAndHasNotChanged(
+	public async Task UpdateAsync_ShouldReturnOkStatusCode_WhenRequestAndNameIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name, transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 
 		// Assert
 		response.ShouldBeActionResultWithOkStatusCode();
@@ -262,27 +262,27 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldReturnOkStatusCode_WhenRequestAndEmailAreValid(
+	public async Task UpdateAsync_ShouldReturnOkStatusCode_WhenRequestAndEmailAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 
 		// Assert
 		response.ShouldBeActionResultWithOkStatusCode();
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldReturnOkStatusCode_WhenRequestAndEmailHasNotChanged()
+	public async Task UpdateAsync_ShouldReturnOkStatusCode_WhenRequestAndEmailHasNotChanged()
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 
 		// Assert
 		response.ShouldBeActionResultWithOkStatusCode();
@@ -290,14 +290,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldReturnOkStatusCode_WhenRequestAndEmailIsValidAndHasNotChanged(
+	public async Task UpdateAsync_ShouldReturnOkStatusCode_WhenRequestAndEmailIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 
 		// Assert
 		response.ShouldBeActionResultWithOkStatusCode();
@@ -311,24 +311,24 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	[UserProfileImageJpegDifferentCaseData]
 	[UserProfileImagePngDifferentCaseData]
 	[UserProfileImageWebpDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldReturnOkStatusCode_WhenRequestAndProfileImageAreValid(
+	public async Task UpdateAsync_ShouldReturnOkStatusCode_WhenRequestAndProfileImageAreValid(
 		IFormFileTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithProfileImage(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 
 		// Assert
 		response.ShouldBeActionResultWithOkStatusCode();
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldReturnResponse_WhenRequestIsValid()
+	public async Task UpdateAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
 		// Act
-		var response = await Controller.UpdateCurrentAsync(_request, CancellationToken);
+		var response = await Controller.UpdateAsync(_request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -337,14 +337,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldReturnResponse_WhenRequestAndIdAreValid(
+	public async Task UpdateAsync_ShouldReturnResponse_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -353,14 +353,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldReturnResponse_WhenRequestAndNameAreValid(
+	public async Task UpdateAsync_ShouldReturnResponse_WhenRequestAndNameAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -368,13 +368,13 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldReturnResponse_WhenNameHasNotChanged()
+	public async Task UpdateAsync_ShouldReturnResponse_WhenNameHasNotChanged()
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -383,14 +383,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldReturnResponse_WhenNameIsValidAndHasNotChanged(
+	public async Task UpdateAsync_ShouldReturnResponse_WhenNameIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name, transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -399,14 +399,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldReturnResponse_WhenRequestAndEmailAreValid(
+	public async Task UpdateAsync_ShouldReturnResponse_WhenRequestAndEmailAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -414,13 +414,13 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldReturnResponse_WhenEmailHasNotChanged()
+	public async Task UpdateAsync_ShouldReturnResponse_WhenEmailHasNotChanged()
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -429,14 +429,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldReturnResponse_WhenEmailIsValidAndHasNotChanged(
+	public async Task UpdateAsync_ShouldReturnResponse_WhenEmailIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -451,14 +451,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	[UserProfileImageJpegDifferentCaseData]
 	[UserProfileImagePngDifferentCaseData]
 	[UserProfileImageWebpDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldReturnResponse_WhenRequestAndProfileImageAreValid(
+	public async Task UpdateAsync_ShouldReturnResponse_WhenRequestAndProfileImageAreValid(
 		IFormFileTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithProfileImage(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -466,10 +466,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldUpdateUser_WhenRequestIsValid()
+	public async Task UpdateAsync_ShouldUpdateUser_WhenRequestIsValid()
 	{
 		// Act
-		var response = await Controller.UpdateCurrentAsync(_request, CancellationToken);
+		var response = await Controller.UpdateAsync(_request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -478,14 +478,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldUpdateUser_WhenRequestAndIdAreValid(
+	public async Task UpdateAsync_ShouldUpdateUser_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -494,14 +494,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldUpdateUser_WhenRequestAndNameAreValid(
+	public async Task UpdateAsync_ShouldUpdateUser_WhenRequestAndNameAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -509,13 +509,13 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldUpdateUser_WhenNameHasNotChanged()
+	public async Task UpdateAsync_ShouldUpdateUser_WhenNameHasNotChanged()
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -524,14 +524,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldUpdateUser_WhenNameIsValidAndHasNotChanged(
+	public async Task UpdateAsync_ShouldUpdateUser_WhenNameIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name, transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -540,14 +540,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldUpdateUser_WhenRequestAndEmailAreValid(
+	public async Task UpdateAsync_ShouldUpdateUser_WhenRequestAndEmailAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -555,13 +555,13 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldUpdateUser_WhenEmailHasNotChanged()
+	public async Task UpdateAsync_ShouldUpdateUser_WhenEmailHasNotChanged()
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -570,14 +570,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldUpdateUser_WhenEmailIsValidAndHasNotChanged(
+	public async Task UpdateAsync_ShouldUpdateUser_WhenEmailIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -592,14 +592,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	[UserProfileImageJpegDifferentCaseData]
 	[UserProfileImagePngDifferentCaseData]
 	[UserProfileImageWebpDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldUpdateUser_WhenRequestAndProfileImageAreValid(
+	public async Task UpdateAsync_ShouldUpdateUser_WhenRequestAndProfileImageAreValid(
 		IFormFileTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithProfileImage(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -607,10 +607,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldDeleteCachedUser_WhenRequestIsValid()
+	public async Task UpdateAsync_ShouldDeleteCachedUser_WhenRequestIsValid()
 	{
 		// Act
-		await Controller.UpdateCurrentAsync(_request, CancellationToken);
+		await Controller.UpdateAsync(_request, CancellationToken);
 		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
@@ -619,14 +619,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldDeleteCachedUser_WhenRequestAndIdAreValid(
+	public async Task UpdateAsync_ShouldDeleteCachedUser_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await Controller.UpdateCurrentAsync(request, CancellationToken);
+		await Controller.UpdateAsync(request, CancellationToken);
 		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
@@ -635,14 +635,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldDeleteCachedUser_WhenRequestAndNameAreValid(
+	public async Task UpdateAsync_ShouldDeleteCachedUser_WhenRequestAndNameAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(transformer).Build();
 
 		// Act
-		await Controller.UpdateCurrentAsync(request, CancellationToken);
+		await Controller.UpdateAsync(request, CancellationToken);
 		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
@@ -650,13 +650,13 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldDeleteCachedUser_WhenNameHasNotChanged()
+	public async Task UpdateAsync_ShouldDeleteCachedUser_WhenNameHasNotChanged()
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name).Build();
 
 		// Act
-		await Controller.UpdateCurrentAsync(request, CancellationToken);
+		await Controller.UpdateAsync(request, CancellationToken);
 		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
@@ -665,14 +665,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldDeleteCachedUser_WhenNameIsValidAndHasNotChanged(
+	public async Task UpdateAsync_ShouldDeleteCachedUser_WhenNameIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name, transformer).Build();
 
 		// Act
-		await Controller.UpdateCurrentAsync(request, CancellationToken);
+		await Controller.UpdateAsync(request, CancellationToken);
 		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
@@ -681,14 +681,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldDeleteCachedUser_WhenRequestAndEmailAreValid(
+	public async Task UpdateAsync_ShouldDeleteCachedUser_WhenRequestAndEmailAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(transformer).Build();
 
 		// Act
-		await Controller.UpdateCurrentAsync(request, CancellationToken);
+		await Controller.UpdateAsync(request, CancellationToken);
 		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
@@ -696,13 +696,13 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldDeleteCachedUser_WhenEmailHasNotChanged()
+	public async Task UpdateAsync_ShouldDeleteCachedUser_WhenEmailHasNotChanged()
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email).Build();
 
 		// Act
-		await Controller.UpdateCurrentAsync(request, CancellationToken);
+		await Controller.UpdateAsync(request, CancellationToken);
 		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
@@ -711,14 +711,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldDeleteCachedUser_WhenEmailIsValidAndHasNotChanged(
+	public async Task UpdateAsync_ShouldDeleteCachedUser_WhenEmailIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
 
 		// Act
-		await Controller.UpdateCurrentAsync(request, CancellationToken);
+		await Controller.UpdateAsync(request, CancellationToken);
 		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
@@ -733,14 +733,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	[UserProfileImageJpegDifferentCaseData]
 	[UserProfileImagePngDifferentCaseData]
 	[UserProfileImageWebpDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldDeleteCachedUser_WhenRequestAndProfileImageAreValid(
+	public async Task UpdateAsync_ShouldDeleteCachedUser_WhenRequestAndProfileImageAreValid(
 		IFormFileTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithProfileImage(transformer).Build();
 
 		// Act
-		await Controller.UpdateCurrentAsync(request, CancellationToken);
+		await Controller.UpdateAsync(request, CancellationToken);
 		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
@@ -748,10 +748,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldDeleteCachedUserUserClaims_WhenRequestIsValid()
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenRequestIsValid()
 	{
 		// Act
-		await Controller.UpdateCurrentAsync(_request, CancellationToken);
+		await Controller.UpdateAsync(_request, CancellationToken);
 		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
@@ -760,14 +760,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndIdAreValid(
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await Controller.UpdateCurrentAsync(request, CancellationToken);
+		await Controller.UpdateAsync(request, CancellationToken);
 		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
@@ -776,14 +776,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndNameAreValid(
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndNameAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(transformer).Build();
 
 		// Act
-		await Controller.UpdateCurrentAsync(request, CancellationToken);
+		await Controller.UpdateAsync(request, CancellationToken);
 		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
@@ -791,13 +791,13 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldDeleteCachedUserUserClaims_WhenNameHasNotChanged()
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenNameHasNotChanged()
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name).Build();
 
 		// Act
-		await Controller.UpdateCurrentAsync(request, CancellationToken);
+		await Controller.UpdateAsync(request, CancellationToken);
 		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
@@ -806,14 +806,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldDeleteCachedUserUserClaims_WhenNameIsValidAndHasNotChanged(
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenNameIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name, transformer).Build();
 
 		// Act
-		await Controller.UpdateCurrentAsync(request, CancellationToken);
+		await Controller.UpdateAsync(request, CancellationToken);
 		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
@@ -822,14 +822,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndEmailAreValid(
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndEmailAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(transformer).Build();
 
 		// Act
-		await Controller.UpdateCurrentAsync(request, CancellationToken);
+		await Controller.UpdateAsync(request, CancellationToken);
 		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
@@ -837,13 +837,13 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldDeleteCachedUserUserClaims_WhenEmailHasNotChanged()
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenEmailHasNotChanged()
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email).Build();
 
 		// Act
-		await Controller.UpdateCurrentAsync(request, CancellationToken);
+		await Controller.UpdateAsync(request, CancellationToken);
 		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
@@ -852,14 +852,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldDeleteCachedUserUserClaims_WhenEmailIsValidAndHasNotChanged(
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenEmailIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
 
 		// Act
-		await Controller.UpdateCurrentAsync(request, CancellationToken);
+		await Controller.UpdateAsync(request, CancellationToken);
 		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
@@ -874,14 +874,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	[UserProfileImageJpegDifferentCaseData]
 	[UserProfileImagePngDifferentCaseData]
 	[UserProfileImageWebpDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndProfileImageAreValid(
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndProfileImageAreValid(
 		IFormFileTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithProfileImage(transformer).Build();
 
 		// Act
-		await Controller.UpdateCurrentAsync(request, CancellationToken);
+		await Controller.UpdateAsync(request, CancellationToken);
 		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
@@ -889,10 +889,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedEvent_WhenRequestIsValid()
+	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenRequestIsValid()
 	{
 		// Act
-		var response = await Controller.UpdateCurrentAsync(_request, CancellationToken);
+		var response = await Controller.UpdateAsync(_request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
 
@@ -902,14 +902,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedEvent_WhenRequestAndIdAreValid(
+	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
 
@@ -919,14 +919,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedEvent_WhenRequestAndNameAreValid(
+	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenRequestAndNameAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
 
@@ -935,13 +935,13 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedEvent_WhenNameHasNotChanged()
+	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenNameHasNotChanged()
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
 
@@ -951,14 +951,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedEvent_WhenNameIsValidAndHasNotChanged(
+	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenNameIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name, transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
 
@@ -968,14 +968,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedEvent_WhenRequestAndEmailAreValid(
+	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenRequestAndEmailAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
 
@@ -984,13 +984,13 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedEvent_WhenEmailHasNotChanged()
+	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenEmailHasNotChanged()
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
 
@@ -1000,14 +1000,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedEvent_WhenEmailIsValidAndHasNotChanged(
+	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenEmailIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
 
@@ -1023,14 +1023,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	[UserProfileImageJpegDifferentCaseData]
 	[UserProfileImagePngDifferentCaseData]
 	[UserProfileImageWebpDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedEvent_WhenRequestAndProfileImageAreValid(
+	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenRequestAndProfileImageAreValid(
 		IFormFileTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithProfileImage(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
 
@@ -1039,10 +1039,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedNotification_WhenRequestIsValid()
+	public async Task UpdateAsync_ShouldPublishUserUpdatedNotification_WhenRequestIsValid()
 	{
 		// Act
-		var response = await Controller.UpdateCurrentAsync(_request, CancellationToken);
+		var response = await Controller.UpdateAsync(_request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
 
@@ -1052,14 +1052,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedNotification_WhenRequestAndIdAreValid(
+	public async Task UpdateAsync_ShouldPublishUserUpdatedNotification_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
 
@@ -1069,14 +1069,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedNotification_WhenRequestAndNameAreValid(
+	public async Task UpdateAsync_ShouldPublishUserUpdatedNotification_WhenRequestAndNameAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
 
@@ -1085,13 +1085,13 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedNotification_WhenNameHasNotChanged()
+	public async Task UpdateAsync_ShouldPublishUserUpdatedNotification_WhenNameHasNotChanged()
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
 
@@ -1101,14 +1101,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedNotification_WhenNameIsValidAndHasNotChanged(
+	public async Task UpdateAsync_ShouldPublishUserUpdatedNotification_WhenNameIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name, transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
 
@@ -1118,14 +1118,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedNotification_WhenRequestAndEmailAreValid(
+	public async Task UpdateAsync_ShouldPublishUserUpdatedNotification_WhenRequestAndEmailAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
 
@@ -1134,13 +1134,13 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedNotification_WhenEmailHasNotChanged()
+	public async Task UpdateAsync_ShouldPublishUserUpdatedNotification_WhenEmailHasNotChanged()
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
 
@@ -1150,14 +1150,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedNotification_WhenEmailIsValidAndHasNotChanged(
+	public async Task UpdateAsync_ShouldPublishUserUpdatedNotification_WhenEmailIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
 
@@ -1173,14 +1173,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	[UserProfileImageJpegDifferentCaseData]
 	[UserProfileImagePngDifferentCaseData]
 	[UserProfileImageWebpDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedNotification_WhenRequestAndProfileImageAreValid(
+	public async Task UpdateAsync_ShouldPublishUserUpdatedNotification_WhenRequestAndProfileImageAreValid(
 		IFormFileTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithProfileImage(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
 
@@ -1189,10 +1189,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldDeleteEmailConfirmationTokens_WhenRequestIsValid()
+	public async Task UpdateAsync_ShouldDeleteEmailConfirmationTokens_WhenRequestIsValid()
 	{
 		// Act
-		var response = await Controller.UpdateCurrentAsync(_request, CancellationToken);
+		var response = await Controller.UpdateAsync(_request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -1201,14 +1201,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldDeleteEmailConfirmationTokens_WhenRequestAndIdAreValid(
+	public async Task UpdateAsync_ShouldDeleteEmailConfirmationTokens_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -1217,14 +1217,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldDeleteEmailConfirmationTokens_WhenRequestAndNameAreValid(
+	public async Task UpdateAsync_ShouldDeleteEmailConfirmationTokens_WhenRequestAndNameAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -1232,13 +1232,13 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldDeleteEmailConfirmationTokens_WhenNameHasNotChanged()
+	public async Task UpdateAsync_ShouldDeleteEmailConfirmationTokens_WhenNameHasNotChanged()
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -1247,14 +1247,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldDeleteEmailConfirmationTokens_WhenNameIsValidAndHasNotChanged(
+	public async Task UpdateAsync_ShouldDeleteEmailConfirmationTokens_WhenNameIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name, transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -1263,14 +1263,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldDeleteEmailConfirmationTokens_WhenRequestAndEmailAreValid(
+	public async Task UpdateAsync_ShouldDeleteEmailConfirmationTokens_WhenRequestAndEmailAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -1285,14 +1285,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	[UserProfileImageJpegDifferentCaseData]
 	[UserProfileImagePngDifferentCaseData]
 	[UserProfileImageWebpDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldDeleteEmailConfirmationTokens_WhenRequestAndProfileImageAreValid(
+	public async Task UpdateAsync_ShouldDeleteEmailConfirmationTokens_WhenRequestAndProfileImageAreValid(
 		IFormFileTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithProfileImage(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -1300,13 +1300,13 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldNotDeleteEmailConfirmationTokens_WhenEmailHasNotChanged()
+	public async Task UpdateAsync_ShouldNotDeleteEmailConfirmationTokens_WhenEmailHasNotChanged()
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -1315,14 +1315,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldNotDeleteEmailConfirmationTokens_WhenEmailIsValidAndHasNotChanged(
+	public async Task UpdateAsync_ShouldNotDeleteEmailConfirmationTokens_WhenEmailIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -1330,10 +1330,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldPublishEmailConfirmationTokenDeletedEvents_WhenRequestIsValid()
+	public async Task UpdateAsync_ShouldPublishEmailConfirmationTokenDeletedEvents_WhenRequestIsValid()
 	{
 		// Act
-		var response = await Controller.UpdateCurrentAsync(_request, CancellationToken);
+		var response = await Controller.UpdateAsync(_request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var eventRequests = await EmailConfirmationTokenEventClient.PublishedDeletedRangeAsync(CancellationToken);
 
@@ -1343,14 +1343,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldPublishEmailConfirmationTokenDeletedEvents_WhenRequestAndIdAreValid(
+	public async Task UpdateAsync_ShouldPublishEmailConfirmationTokenDeletedEvents_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var eventRequests = await EmailConfirmationTokenEventClient.PublishedDeletedRangeAsync(CancellationToken);
 
@@ -1360,14 +1360,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldPublishEmailConfirmationTokenDeletedEvents_WhenRequestAndNameAreValid(
+	public async Task UpdateAsync_ShouldPublishEmailConfirmationTokenDeletedEvents_WhenRequestAndNameAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var eventRequests = await EmailConfirmationTokenEventClient.PublishedDeletedRangeAsync(CancellationToken);
 
@@ -1376,13 +1376,13 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldPublishEmailConfirmationTokenDeletedEvents_WhenNameHasNotChanged()
+	public async Task UpdateAsync_ShouldPublishEmailConfirmationTokenDeletedEvents_WhenNameHasNotChanged()
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var eventRequests = await EmailConfirmationTokenEventClient.PublishedDeletedRangeAsync(CancellationToken);
 
@@ -1392,14 +1392,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldPublishEmailConfirmationTokenDeletedEvents_WhenNameIsValidAndHasNotChanged(
+	public async Task UpdateAsync_ShouldPublishEmailConfirmationTokenDeletedEvents_WhenNameIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name, transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var eventRequests = await EmailConfirmationTokenEventClient.PublishedDeletedRangeAsync(CancellationToken);
 
@@ -1409,14 +1409,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldPublishEmailConfirmationTokenDeletedEvents_WhenRequestAndEmailAreValid(
+	public async Task UpdateAsync_ShouldPublishEmailConfirmationTokenDeletedEvents_WhenRequestAndEmailAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var eventRequests = await EmailConfirmationTokenEventClient.PublishedDeletedRangeAsync(CancellationToken);
 
@@ -1432,14 +1432,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	[UserProfileImageJpegDifferentCaseData]
 	[UserProfileImagePngDifferentCaseData]
 	[UserProfileImageWebpDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldPublishEmailConfirmationTokenDeletedEvents_WhenRequestAndProfileImageAreValid(
+	public async Task UpdateAsync_ShouldPublishEmailConfirmationTokenDeletedEvents_WhenRequestAndProfileImageAreValid(
 		IFormFileTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithProfileImage(transformer).Build();
 
 		// Act
-		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var eventRequests = await EmailConfirmationTokenEventClient.PublishedDeletedRangeAsync(CancellationToken);
 
@@ -1448,13 +1448,13 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Fact]
-	public async Task UpdateCurrentAsync_ShouldNotPublishEmailConfirmationTokenDeletedEvents_WhenEmailHasNotChanged()
+	public async Task UpdateAsync_ShouldNotPublishEmailConfirmationTokenDeletedEvents_WhenEmailHasNotChanged()
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email).Build();
 
 		// Act
-		await Controller.UpdateCurrentAsync(request, CancellationToken);
+		await Controller.UpdateAsync(request, CancellationToken);
 		var eventRequests = await EmailConfirmationTokenEventClient.PublishedDeletedRangeAsync(CancellationToken);
 
 		// Assert
@@ -1463,14 +1463,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateCurrentAsync_ShouldNotPublishEmailConfirmationTokenDeletedEvents_WhenEmailIsValidAndHasNotChanged(
+	public async Task UpdateAsync_ShouldNotPublishEmailConfirmationTokenDeletedEvents_WhenEmailIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
 
 		// Act
-		await Controller.UpdateCurrentAsync(request, CancellationToken);
+		await Controller.UpdateAsync(request, CancellationToken);
 		var eventRequests = await EmailConfirmationTokenEventClient.PublishedDeletedRangeAsync(CancellationToken);
 
 		// Assert
