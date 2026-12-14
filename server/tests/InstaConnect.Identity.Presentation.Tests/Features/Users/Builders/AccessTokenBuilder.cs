@@ -1,14 +1,10 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Text.Json;
 
-using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Common.Domain.Features.AccessTokens.Utilities;
-using InstaConnect.Common.Domain.Features.Common.Extensions;
-using InstaConnect.Common.Infrastructure.Features.AccessTokens.Abstractions;
 using InstaConnect.Common.Tests.Features.DataAttributes.RoleCollections.Base;
-using InstaConnect.Identity.Domain.Features.Users.Models.ValueObjects;
 
-namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Builders;
+namespace InstaConnect.Identity.Presentation.Tests.Features.Users.Builders;
 
 public class AccessTokenBuilder
 {
