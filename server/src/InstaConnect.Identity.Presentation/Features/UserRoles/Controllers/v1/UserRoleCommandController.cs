@@ -26,7 +26,7 @@ public class UserRoleCommandController : ApiController
 	}
 
 	// POST: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95/roles
-	[HttpPost]
+	[HttpPost(Name = UserRoleRouteNames.Add)]
 	[Authorize(UserRoleAuthorizationPolicies.Add)]
 	public async Task<ActionResult<AddUserRoleApiResponse>> AddAsync(
 		AddUserRoleApiRequest request,
@@ -40,7 +40,7 @@ public class UserRoleCommandController : ApiController
 	}
 
 	// DELETE: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95/roles/admin
-	[HttpDelete(UserRoleRoutes.Id)]
+	[HttpDelete(UserRoleRoutes.Id, Name = UserRoleRouteNames.Delete)]
 	[Authorize(UserRoleAuthorizationPolicies.Delete)]
 	public async Task<ActionResult> DeleteAsync(
 		DeleteUserRoleApiRequest request,

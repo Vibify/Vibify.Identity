@@ -28,7 +28,7 @@ public class RefreshTokenCommandController : ApiController
 	}
 
 	// POST: api/users/name/refresh-tokens/issue
-	[HttpPost(RefreshTokenRoutes.Issue)]
+	[HttpPost(RefreshTokenRoutes.Issue, Name = RefreshTokenRouteNames.Issue)]
 	public async Task<ActionResult<IssueRefreshTokenApiResponse>> IssueAsync(
 		IssueRefreshTokenApiRequest request,
 		CancellationToken cancellationToken)
@@ -45,7 +45,7 @@ public class RefreshTokenCommandController : ApiController
 	}
 
 	// POST: api/users/current/refresh-tokens/current/rotate
-	[HttpPost(RefreshTokenRoutes.CurrentRotate)]
+	[HttpPost(RefreshTokenRoutes.CurrentRotate, Name = RefreshTokenRouteNames.Rotate)]
 	public async Task<ActionResult<RotateRefreshTokenApiResponse>> RotateAsync(
 		RotateRefreshTokenApiRequest request,
 		CancellationToken cancellationToken)
@@ -62,7 +62,7 @@ public class RefreshTokenCommandController : ApiController
 	}
 
 	// DELETE: api/users/current/refresh-tokens/current
-	[HttpDelete(RefreshTokenRoutes.Current)]
+	[HttpDelete(RefreshTokenRoutes.Current, Name = RefreshTokenRouteNames.DeleteCurrent)]
 	public async Task<ActionResult> DeleteCurrentAsync(
 		DeleteCurrentRefreshTokenApiRequest request,
 		CancellationToken cancellationToken)

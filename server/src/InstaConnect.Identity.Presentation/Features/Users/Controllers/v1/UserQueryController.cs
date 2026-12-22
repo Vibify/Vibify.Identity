@@ -26,7 +26,7 @@ public class UserQueryController : ApiController
 	}
 
 	// GET: api/users
-	[HttpGet]
+	[HttpGet(Name = UserRouteNames.GetAll)]
 	public async Task<ActionResult<GetAllUsersApiResponse>> GetAllAsync(
 		GetAllUsersApiRequest request,
 		CancellationToken cancellationToken)
@@ -40,7 +40,7 @@ public class UserQueryController : ApiController
 	}
 
 	// GET: api/users/current/details
-	[HttpGet(UserRoutes.CurrentDetails)]
+	[HttpGet(UserRoutes.CurrentDetails, Name = UserRouteNames.GetCurrentDetailsById)]
 	[Authorize]
 	public async Task<ActionResult<GetCurrentUserDetailsByIdApiResponse>> GetCurrentDetailsByIdAsync(
 		GetCurrentUserDetailsByIdApiRequest request,
@@ -55,7 +55,7 @@ public class UserQueryController : ApiController
 	}
 
 	// GET: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95/details
-	[HttpGet(UserRoutes.IdDetails)]
+	[HttpGet(UserRoutes.IdDetails, Name = UserRouteNames.GetDetailsById)]
 	[Authorize(UserAuthorizationPolicies.GetDetailsById)]
 	public async Task<ActionResult<GetUserDetailsByIdApiResponse>> GetDetailsByIdAsync(
 		GetUserDetailsByIdApiRequest request,
@@ -70,7 +70,7 @@ public class UserQueryController : ApiController
 	}
 
 	// GET: api/users/current
-	[HttpGet(UserRoutes.Current)]
+	[HttpGet(UserRoutes.Current, Name = UserRouteNames.GetCurrentById)]
 	[Authorize]
 	public async Task<ActionResult<GetCurrentUserByIdApiResponse>> GetCurrentByIdAsync(
 		GetCurrentUserByIdApiRequest request,
@@ -85,7 +85,7 @@ public class UserQueryController : ApiController
 	}
 
 	// GET: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95
-	[HttpGet(UserRoutes.Id)]
+	[HttpGet(UserRoutes.Id, Name = UserRouteNames.GetById)]
 	public async Task<ActionResult<GetUserByIdApiResponse>> GetByIdAsync(
 		GetUserByIdApiRequest request,
 		CancellationToken cancellationToken)

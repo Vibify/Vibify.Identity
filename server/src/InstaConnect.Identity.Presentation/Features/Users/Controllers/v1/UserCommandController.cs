@@ -26,7 +26,7 @@ public class UserCommandController : ApiController
 	}
 
 	// POST: api/users
-	[HttpPost]
+	[HttpPost(Name = UserRouteNames.Add)]
 	public async Task<ActionResult<AddUserApiResponse>> AddAsync(
 		AddUserApiRequest request,
 		CancellationToken cancellationToken)
@@ -40,7 +40,7 @@ public class UserCommandController : ApiController
 
 	// PUT: api/users/current
 	[Authorize]
-	[HttpPut(UserRoutes.Current)]
+	[HttpPut(UserRoutes.Current, Name = UserRouteNames.Update)]
 	public async Task<ActionResult<UpdateUserApiResponse>> UpdateAsync(
 		UpdateUserApiRequest request,
 		CancellationToken cancellationToken)
@@ -54,7 +54,7 @@ public class UserCommandController : ApiController
 
 	// DELETE: api/users/current
 	[Authorize]
-	[HttpDelete(UserRoutes.Current)]
+	[HttpDelete(UserRoutes.Current, Name = UserRouteNames.DeleteCurrent)]
 	public async Task<ActionResult> DeleteCurrentAsync(
 		DeleteCurrentUserApiRequest request,
 		CancellationToken cancellationToken)
@@ -67,7 +67,7 @@ public class UserCommandController : ApiController
 
 	// DELETE: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95
 	[Authorize(UserAuthorizationPolicies.Delete)]
-	[HttpDelete(UserRoutes.Id)]
+	[HttpDelete(UserRoutes.Id, Name = UserRouteNames.Delete)]
 	public async Task<ActionResult> DeleteAsync(
 		DeleteUserApiRequest request,
 		CancellationToken cancellationToken)

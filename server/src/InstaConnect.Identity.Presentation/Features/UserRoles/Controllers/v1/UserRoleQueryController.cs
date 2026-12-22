@@ -25,7 +25,7 @@ public class UserRoleQueryController : ApiController
 	}
 
 	// GET: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95/roles
-	[HttpGet]
+	[HttpGet(Name = UserRoleRouteNames.GetAll)]
 	[Authorize(UserRoleAuthorizationPolicies.GetAll)]
 	public async Task<ActionResult<GetAllUserRolesApiResponse>> GetAllAsync(
 		GetAllUserRolesApiRequest request,
