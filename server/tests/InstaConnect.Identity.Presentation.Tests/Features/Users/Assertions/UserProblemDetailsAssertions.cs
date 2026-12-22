@@ -116,7 +116,7 @@ public static class UserProblemDetailsAssertions
 			TRequest request,
 			Func<TRequest, string> emailPropertyExpression)
 		{
-			problemDetails.ShouldSatisfyBadRequest(
+			problemDetails.ShouldSatisfyConflict(
 				UserExceptionErrorMessages.GetEmailAlreadyTakenMessage(
 					new(emailPropertyExpression(request))));
 		}
@@ -125,7 +125,7 @@ public static class UserProblemDetailsAssertions
 			TRequest request,
 			Func<TRequest, string> namePropertyExpression)
 		{
-			problemDetails.ShouldSatisfyBadRequest(
+			problemDetails.ShouldSatisfyConflict(
 				UserExceptionErrorMessages.GetNameAlreadyTakenMessage(
 					new(namePropertyExpression(request))));
 		}
@@ -134,7 +134,7 @@ public static class UserProblemDetailsAssertions
 			TRequest request,
 			Func<TRequest, string> namePropertyExpression)
 		{
-			problemDetails.ShouldSatisfyBadRequest(
+			problemDetails.ShouldSatisfyUnauthorized(
 				UserExceptionErrorMessages.GetInvalidDetailsMessage(
 					new(namePropertyExpression(request))));
 		}
@@ -143,7 +143,7 @@ public static class UserProblemDetailsAssertions
 			TRequest request,
 			Func<TRequest, string> idPropertyExpression)
 		{
-			problemDetails.ShouldSatisfyBadRequest(
+			problemDetails.ShouldSatisfyConflict(
 				UserExceptionErrorMessages.GetEmailAlreadyConfirmedMessage(
 					new(idPropertyExpression(request))));
 		}
@@ -152,7 +152,7 @@ public static class UserProblemDetailsAssertions
 			TRequest request,
 			Func<TRequest, string> namePropertyExpression)
 		{
-			problemDetails.ShouldSatisfyBadRequest(
+			problemDetails.ShouldSatisfyConflict(
 				UserExceptionErrorMessages.GetNameEmailAlreadyConfirmedMessage(
 					new(namePropertyExpression(request))));
 		}

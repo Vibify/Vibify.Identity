@@ -183,7 +183,7 @@ public class RotateRefreshTokenFunctionalTests : BaseRefreshTokenPresentationCom
 	}
 
 	[Fact]
-	public async Task RotateAsync_ShouldHaveBadRequestStatusCode_WhenRefreshTokenExpired()
+	public async Task RotateAsync_ShouldHaveUnauthorizedStatusCode_WhenRefreshTokenExpired()
 	{
 		// Arrange
 		var updatedRefreshToken = RefreshTokenBuilder.WithAlreadyExpiresAtUtc().Build();
@@ -193,7 +193,7 @@ public class RotateRefreshTokenFunctionalTests : BaseRefreshTokenPresentationCom
 		var response = await RefreshTokenApiClient.RotateStatusCodeAsync(_request, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeUnauthorized();
 	}
 
 	[Fact]

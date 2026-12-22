@@ -100,7 +100,7 @@ public static class RefreshTokenProblemDetailsAssertions
 			Func<TRequest, string> idPropertyExpression,
 			Func<TRequest, string> valuePropertyExpression)
 		{
-			problemDetails.ShouldSatisfyBadRequest(
+			problemDetails.ShouldSatisfyUnauthorized(
 				RefreshTokenExceptionErrorMessages.GetExpiredMessage(
 					new RefreshTokenId(
 						new UserId(idPropertyExpression(request)),

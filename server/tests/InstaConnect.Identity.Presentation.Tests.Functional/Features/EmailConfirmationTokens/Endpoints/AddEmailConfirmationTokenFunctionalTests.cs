@@ -83,7 +83,7 @@ public class AddEmailConfirmationTokenFunctionalTests : BaseEmailConfirmationTok
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenUserNameEmailAlreadyConfirmed()
+	public async Task AddAsync_ShouldHaveConflictStatusCode_WhenUserNameEmailAlreadyConfirmed()
 	{
 		// Arrange
 		var updatedUser = UserBuilder.WithConfirmedEmail().Build();
@@ -93,7 +93,7 @@ public class AddEmailConfirmationTokenFunctionalTests : BaseEmailConfirmationTok
 		var response = await EmailConfirmationTokenApiClient.AddStatusCodeAsync(_request, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Fact]

@@ -1,6 +1,6 @@
 namespace InstaConnect.Identity.Domain.Features.Users.Exceptions;
 
-public class UserNameEmailAlreadyConfirmedException : BadRequestException
+public class UserNameEmailAlreadyConfirmedException : ConflictException
 {
 	public UserNameEmailAlreadyConfirmedException(Name name) : base(
 		UserExceptionErrorMessages.GetNameEmailAlreadyConfirmedMessage(name))

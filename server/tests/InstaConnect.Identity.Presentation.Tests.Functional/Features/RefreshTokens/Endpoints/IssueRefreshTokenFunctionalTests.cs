@@ -93,7 +93,7 @@ public class IssueRefreshTokenFunctionalTests : BaseRefreshTokenPresentationComm
 	}
 
 	[Fact]
-	public async Task IssueAsync_ShouldHaveBadRequestStatusCode_WhenUserInvalidDetailsAndNameIsInvalid()
+	public async Task IssueAsync_ShouldHaveUnauthorizedStatusCode_WhenUserInvalidDetailsAndNameIsInvalid()
 	{
 		// Arrange
 		await ServiceScope.DeleteAsync(User, CancellationToken);
@@ -102,7 +102,7 @@ public class IssueRefreshTokenFunctionalTests : BaseRefreshTokenPresentationComm
 		var response = await RefreshTokenApiClient.IssueStatusCodeAsync(_request, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeUnauthorized();
 	}
 
 	[Fact]
@@ -119,7 +119,7 @@ public class IssueRefreshTokenFunctionalTests : BaseRefreshTokenPresentationComm
 	}
 
 	[Fact]
-	public async Task IssueAsync_ShouldHaveBadRequestStatusCode_WhenUserInvalidDetailsAndPasswordIsInvalid()
+	public async Task IssueAsync_ShouldHaveUnauthorizedStatusCode_WhenUserInvalidDetailsAndPasswordIsInvalid()
 	{
 		// Arrange
 		var updatedUser = UserBuilder.WithPasswordHash(PasswordHasher.Hash(NewPassword)).Build();
@@ -129,7 +129,7 @@ public class IssueRefreshTokenFunctionalTests : BaseRefreshTokenPresentationComm
 		var response = await RefreshTokenApiClient.IssueStatusCodeAsync(_request, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeUnauthorized();
 	}
 
 	[Fact]

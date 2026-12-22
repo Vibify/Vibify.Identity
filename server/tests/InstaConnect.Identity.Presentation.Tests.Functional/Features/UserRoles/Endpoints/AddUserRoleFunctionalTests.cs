@@ -177,7 +177,7 @@ public class AddUserRoleFunctionalTests : BaseUserRolePresentationCommandFunctio
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenUserRoleAlreadyExists()
+	public async Task AddAsync_ShouldHaveConflictStatusCode_WhenUserRoleAlreadyExists()
 	{
 		// Arrange
 		await ServiceScope.AddAsync(UserRole, CancellationToken);
@@ -186,12 +186,12 @@ public class AddUserRoleFunctionalTests : BaseUserRolePresentationCommandFunctio
 		var response = await RoleApiClient.AddStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenUserRoleAlreadyExistsAndIdIsInvalid(
+	public async Task AddAsync_ShouldHaveConflictStatusCode_WhenUserRoleAlreadyExistsAndIdIsInvalid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -202,7 +202,7 @@ public class AddUserRoleFunctionalTests : BaseUserRolePresentationCommandFunctio
 		var response = await RoleApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Fact]

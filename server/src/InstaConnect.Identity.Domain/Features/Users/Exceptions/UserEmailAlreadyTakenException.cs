@@ -1,6 +1,6 @@
 namespace InstaConnect.Identity.Domain.Features.Users.Exceptions;
 
-public class UserEmailAlreadyTakenException : BadRequestException
+public class UserEmailAlreadyTakenException : ConflictException
 {
 	public UserEmailAlreadyTakenException(Email email) : base(
 		UserExceptionErrorMessages.GetEmailAlreadyTakenMessage(email))

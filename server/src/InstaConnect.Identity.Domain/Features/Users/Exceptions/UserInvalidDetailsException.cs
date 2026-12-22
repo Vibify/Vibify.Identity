@@ -1,6 +1,6 @@
 namespace InstaConnect.Identity.Domain.Features.Users.Exceptions;
 
-public class UserInvalidDetailsException : BadRequestException
+public class UserInvalidDetailsException : UnauthorizedException
 {
 	public UserInvalidDetailsException(Name name) : base(
 		UserExceptionErrorMessages.GetInvalidDetailsMessage(name))

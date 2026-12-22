@@ -310,7 +310,7 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 	}
 
 	[Fact]
-	public async Task UpdateAsync_ShouldHaveBadRequestStatusCode_WhenUserEmailAlreadyTaken()
+	public async Task UpdateAsync_ShouldHaveConflictStatusCode_WhenUserEmailAlreadyTaken()
 	{
 		// Arrange
 		var email = Users.FirstNot(User).Email;
@@ -320,12 +320,12 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		var response = await ApiClient.UpdateStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateAsync_ShouldHaveBadRequestStatusCode_WhenUserEmailAlreadyTakenAndEmailIsInvalid(
+	public async Task UpdateAsync_ShouldHaveConflictStatusCode_WhenUserEmailAlreadyTakenAndEmailIsInvalid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -336,7 +336,7 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		var response = await ApiClient.UpdateStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Fact]
@@ -370,7 +370,7 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 	}
 
 	[Fact]
-	public async Task UpdateAsync_ShouldHaveBadRequestStatusCode_WhenUserNameAlreadyTaken()
+	public async Task UpdateAsync_ShouldHaveConflictStatusCode_WhenUserNameAlreadyTaken()
 	{
 		// Arrange
 		var name = Users.FirstNot(User).Name;
@@ -380,12 +380,12 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		var response = await ApiClient.UpdateStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateAsync_ShouldHaveBadRequestStatusCode_WhenUserNameAlreadyTakenAndNameIsInvalid(
+	public async Task UpdateAsync_ShouldHaveConflictStatusCode_WhenUserNameAlreadyTakenAndNameIsInvalid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -396,7 +396,7 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		var response = await ApiClient.UpdateStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Fact]

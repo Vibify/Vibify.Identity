@@ -127,7 +127,7 @@ public class VerifyEmailConfirmationTokenFunctionalTests : BaseEmailConfirmation
 	}
 
 	[Fact]
-	public async Task VerifyAsync_ShouldHaveBadRequestStatusCode_WhenUserEmailAlreadyConfirmed()
+	public async Task VerifyAsync_ShouldHaveConflictStatusCode_WhenUserEmailAlreadyConfirmed()
 	{
 		// Arrange
 		var updatedUser = UserBuilder.WithConfirmedEmail().Build();
@@ -137,7 +137,7 @@ public class VerifyEmailConfirmationTokenFunctionalTests : BaseEmailConfirmation
 		var response = await EmailConfirmationTokenApiClient.VerifyStatusCodeAsync(_request, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Fact]

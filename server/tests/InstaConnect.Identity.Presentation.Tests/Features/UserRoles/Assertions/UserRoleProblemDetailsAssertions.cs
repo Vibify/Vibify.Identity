@@ -63,7 +63,7 @@ public static class UserRoleProblemDetailsAssertions
 			Func<TRequest, string> idPropertyExpression,
 			Func<TRequest, Role> rolePropertyExpression)
 		{
-			problemDetails.ShouldSatisfyBadRequest(
+			problemDetails.ShouldSatisfyConflict(
 				UserRoleExceptionErrorMessages.GetAlreadyExistsMessage(new UserRoleId(new UserId(idPropertyExpression(request)), rolePropertyExpression(request))));
 		}
 	}
