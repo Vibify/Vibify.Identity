@@ -46,6 +46,16 @@ public class AddUserRoleFunctionalTests : BaseUserRolePresentationCommandFunctio
 		response.ShouldBeUnauthorized();
 	}
 
+	[Fact]
+	public async Task AddAsync_ShouldReturnUnauthorizedProblemDetails_WhenRequestIsUnauthorized()
+	{
+		// Act
+		var response = await RoleApiClient.AddProblemDetailsAsync(_request, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyUnauthorized();
+	}
+
 	[Theory]
 	[UserRolesEmptyData]
 	public async Task AddAsync_ShouldHaveForbiddenStatusCode_WhenRoleIsInvalid(
@@ -60,6 +70,22 @@ public class AddUserRoleFunctionalTests : BaseUserRolePresentationCommandFunctio
 
 		// Assert
 		response.ShouldBeForbidden();
+	}
+
+	[Theory]
+	[UserRolesEmptyData]
+	public async Task AddAsync_ShouldHaveForbiddenProblemDetails_WhenRoleIsInvalid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).WithRoles(transformer).Build();
+
+		// Act
+		var response = await RoleApiClient.AddProblemDetailsAsync(_request, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyForbidden();
 	}
 
 	[Theory]

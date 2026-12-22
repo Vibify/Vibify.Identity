@@ -40,6 +40,16 @@ public class GetCurrentUserDetailsByIdFunctionalTests : BaseUserPresentationQuer
 		response.ShouldBeUnauthorized();
 	}
 
+	[Fact]
+	public async Task GetCurrentDetailsByIdAsync_ShouldReturnUnauthorizedProblemDetails_WhenRequestIsUnauthorized()
+	{
+		// Act
+		var response = await ApiClient.GetCurrentDetailsByIdProblemDetailsAsync(_request, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyUnauthorized();
+	}
+
 	[Theory]
 	[UserIdTooShortData]
 	[UserIdTooLongData]

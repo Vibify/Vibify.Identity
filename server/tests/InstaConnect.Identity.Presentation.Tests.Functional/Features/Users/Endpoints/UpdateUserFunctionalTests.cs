@@ -54,6 +54,16 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		response.ShouldBeUnauthorized();
 	}
 
+	[Fact]
+	public async Task UpdateAsync_ShouldReturnUnauthorizedProblemDetails_WhenRequestIsUnauthorized()
+	{
+		// Act
+		var response = await ApiClient.UpdateProblemDetailsAsync(_request, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyUnauthorized();
+	}
+
 	[Theory]
 	[UserIdEmptyData]
 	[UserIdTooShortData]
