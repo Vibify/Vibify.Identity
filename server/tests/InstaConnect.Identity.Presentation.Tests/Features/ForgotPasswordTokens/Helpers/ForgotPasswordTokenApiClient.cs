@@ -79,6 +79,6 @@ internal class ForgotPasswordTokenApiClient : IForgotPasswordTokenApiClient
 		var route = ForgotPasswordTokenRouteFactory.GetRoute(request);
 
 		return await _apiClient
-			.PutAsJsonAsync(route, request.Body, cancellationToken);
+			.PostAsJsonAsync(route, request.Body, cancellationToken);
 	}
 }

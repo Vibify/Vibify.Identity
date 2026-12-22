@@ -33,8 +33,8 @@ public class ForgotPasswordTokenCommandController : ApiController
 		return NoContent();
 	}
 
-	// PUT: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95/forgot-password-tokens/Q2ZESjhBTS9wV1d6MW9KS2hVZzBWd1oydStIellLdmhPU0VaNGl5zmtkltuvbahvcxqzsdg/verify
-	[HttpPut(ForgotPasswordTokenRoutes.Verify)]
+	// POST: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95/forgot-password-tokens/Q2ZESjhBTS9wV1d6MW9KS2hVZzBWd1oydStIellLdmhPU0VaNGl5zmtkltuvbahvcxqzsdg/verify
+	[HttpPost(ForgotPasswordTokenRoutes.Verify)]
 	public async Task<ActionResult> VerifyAsync(
 		VerifyForgotPasswordTokenApiRequest request,
 		CancellationToken cancellationToken)

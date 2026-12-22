@@ -33,8 +33,8 @@ public class EmailConfirmationTokenCommandController : ApiController
 		return NoContent();
 	}
 
-	// PUT: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95/email-confirmation-tokens/Q2ZESjhBTS9wV1d6MW9KS2hVZzBWd1oydStIellLdmhPU0VaNGl5zmtkltuvbahvcxqzsdg/verify
-	[HttpPut(EmailConfirmationTokenRoutes.Verify)]
+	// POST: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95/email-confirmation-tokens/Q2ZESjhBTS9wV1d6MW9KS2hVZzBWd1oydStIellLdmhPU0VaNGl5zmtkltuvbahvcxqzsdg/verify
+	[HttpPost(EmailConfirmationTokenRoutes.Verify)]
 	public async Task<ActionResult> VerifyAsync(
 		VerifyEmailConfirmationTokenApiRequest request,
 		CancellationToken cancellationToken)

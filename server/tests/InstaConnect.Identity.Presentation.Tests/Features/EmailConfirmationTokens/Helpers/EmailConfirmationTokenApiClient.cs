@@ -79,6 +79,6 @@ internal class EmailConfirmationTokenApiClient : IEmailConfirmationTokenApiClien
 		var route = EmailConfirmationTokenRouteFactory.GetRoute(request);
 
 		return await _apiClient
-			.PutAsync(route, null, cancellationToken);
+			.PostAsync(route, null, cancellationToken);
 	}
 }
