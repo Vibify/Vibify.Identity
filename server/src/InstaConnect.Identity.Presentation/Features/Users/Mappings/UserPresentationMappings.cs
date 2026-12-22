@@ -103,8 +103,5 @@ internal class UserPresentationMappings : IRegister
 				  src.TotalCount,
 				  src.HasNextPage,
 				  src.HasPreviousPage));
-
-		config.NewConfig<AddUserApiResponse, AddUserRouteApiResponse>()
-			.ConstructUsing(src => new(src.Response.Id));
 	}
 }

@@ -34,12 +34,8 @@ public class UserCommandController : ApiController
 		var commandRequest = _mapper.Map<AddUserCommandRequest>(request);
 		var commandResponse = await _sender.SendAsync(commandRequest, cancellationToken);
 		var response = _mapper.Map<AddUserApiResponse>(commandResponse);
-		var routeValuesResponse = _mapper.Map<AddUserRouteApiResponse>(response);
 
-		return CreatedAtRoute(
-			UserRouteNames.GetById,
-			routeValuesResponse,
-			response);
+		return Created(response);
 	}
 
 	// PUT: api/users/current
