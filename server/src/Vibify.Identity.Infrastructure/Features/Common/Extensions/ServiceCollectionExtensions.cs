@@ -47,7 +47,7 @@ public static class ServiceCollectionExtensions
 
 			serviceCollection
 				.AddTelemetries(configuration, webHostEnvironment)
-				.AddMappers(IdentityInfrastructureReference.Assembly)
+				.AddMappers(IdentityInfrastructureReference.Assembly, CommonInfrastructureReference.Assembly)
 				.AddValidations(IdentityInfrastructureReference.Assembly, CommonInfrastructureReference.Assembly)
 				.AddEmailSenders(configuration)
 				.AddCaches(configuration)
