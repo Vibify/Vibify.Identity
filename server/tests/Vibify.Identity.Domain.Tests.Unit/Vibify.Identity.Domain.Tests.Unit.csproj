@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vibify.Identity.Domain.Tests\Vibify.Identity.Domain.Tests.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Common">
+    <Using Include="Vibify.Identity.Tests.Features.Common.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="EmailConfirmationTokens">
+    <Using Include="Vibify.Identity.Domain.Tests.Features.EmailConfirmationTokens.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="RefreshTokens">
+    <Using Include="Vibify.Identity.Domain.Tests.Features.RefreshTokens.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="UserRoles">
+    <Using Include="Vibify.Identity.Domain.Tests.Features.UserRoles.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="Users">
+    <Using Include="Vibify.Identity.Domain.Features.Users.Abstractions" />
+    <Using Include="Vibify.Identity.Domain.Features.Users.Helpers" />
+    <Using Include="Vibify.Identity.Domain.Features.Users.Models.Requests" />
+    <Using Include="Vibify.Identity.Domain.Tests.Features.Users.Assertions" />
+    <Using Include="Vibify.Identity.Domain.Tests.Features.Users.Builders" />
+    <Using Include="Vibify.Identity.Domain.Tests.Features.Users.Utilities" />
+    <Using Include="Vibify.Identity.Domain.Tests.Unit.Features.Users.Utilities" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,80 @@
+using Vibify.Identity.Domain.Features.EmailConfirmationTokens.Models.Entities;
+using Vibify.Identity.Domain.Features.EmailConfirmationTokens.Models.Requests;
+using Vibify.Identity.Domain.Features.EmailConfirmationTokens.Models.ValueObjects;
+using Vibify.Identity.Infrastructure.Features.EmailConfirmationTokens.Abstractions;
+
+namespace Vibify.Identity.Infrastructure.Tests.Features.EmailConfirmationTokens.Utilities;
+
+public static class EmailConfirmationTokenMockSetups
+{
+	extension(IEmailConfirmationTokenCollection collection)
+	{
+		public void SetupAggregateFluent(
+			EmailConfirmationTokenId id,
+			IEmailConfirmationTokenFluent fluent)
+		{
+			collection.SetupAggregateFluent(fluent);
+		}
+
+		public void SetupAggregateFluent(
+			ICollection<EmailConfirmationTokenId> ids,
+			IEmailConfirmationTokenFluent fluent)
+		{
+			collection.SetupAggregateFluent(fluent);
+		}
+
+		public void SetupAggregateFluent(IEmailConfirmationTokenFluent fluent)
+		{
+			collection.AggregateFluent().ReturnsResponse(fluent);
+		}
+	}
+
+	extension(IEmailConfirmationTokenFluent fluent)
+	{
+		public void SetupAnyAsync(
+			EmailConfirmationTokenId id,
+			EmailConfirmationToken? emailConfirmationToken,
+			CancellationToken cancellationToken)
+		{
+			fluent.SetupAnyAsync(emailConfirmationToken != null, cancellationToken);
+		}
+
+		public void SetupInclude(
+			EmailConfirmationTokenId id,
+			EmailConfirmationTokenInclude include)
+		{
+			fluent.SetupInclude(include);
+		}
+
+		public void SetupInclude(EmailConfirmationTokenInclude include)
+		{
+			fluent.Include(include).ReturnsResponse(fluent);
+		}
+
+		public void SetupMatch(EmailConfirmationTokenId id)
+		{
+			fluent.Match(id).ReturnsResponse(fluent);
+		}
+
+		public void SetupMatch(ICollection<EmailConfirmationTokenId> ids)
+		{
+			fluent.Match(ids).ReturnsResponse(fluent);
+		}
+
+		public void SetupFirstOrDefaultAsync(
+			EmailConfirmationTokenId id,
+			EmailConfirmationToken emailConfirmationToken,
+			CancellationToken cancellationToken)
+		{
+			fluent.SetupFirstOrDefaultAsync(emailConfirmationToken, cancellationToken);
+		}
+
+		public void SetupToListAsync(
+			ICollection<EmailConfirmationTokenId> ids,
+			ICollection<EmailConfirmationToken> emailConfirmationTokens,
+			CancellationToken cancellationToken)
+		{
+			fluent.SetupToListAsync(emailConfirmationTokens, cancellationToken);
+		}
+	}
+}

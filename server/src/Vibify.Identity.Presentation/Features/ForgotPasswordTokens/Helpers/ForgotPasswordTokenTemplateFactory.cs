@@ -1,0 +1,21 @@
+using Vibify.Common.Presentation.Features.Emails.Abstractions;
+using Vibify.Identity.Presentation.Features.ForgotPasswordTokens.Abstractions;
+
+namespace Vibify.Identity.Presentation.Features.ForgotPasswordTokens.Helpers;
+
+internal class ForgotPasswordTokenTemplateFactory : IForgotPasswordTokenTemplateFactory
+{
+	private readonly IRazorEmailRenderer _renderer;
+
+	public ForgotPasswordTokenTemplateFactory(IRazorEmailRenderer renderer)
+	{
+		_renderer = renderer;
+	}
+
+	public async Task<string> GetAddedAsync(ForgotPasswordTokenAddedViewRequest request, CancellationToken cancellationToken)
+	{
+		const string TemplateKey = "Features.ForgotPasswordTokens.Templates.Added";
+
+		return await _renderer.RenderAsync(TemplateKey, request, cancellationToken);
+	}
+}

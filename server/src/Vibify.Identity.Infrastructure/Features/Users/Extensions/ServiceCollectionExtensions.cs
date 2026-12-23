@@ -1,0 +1,65 @@
+using Vibify.Identity.Domain.Features.Users.Abstractions;
+using Vibify.Identity.Infrastructure.Features.Users.Helpers.Repositories;
+using Vibify.Identity.Infrastructure.Features.Users.Models.Options;
+
+namespace Vibify.Identity.Infrastructure.Features.Users.Extensions;
+
+internal static class ServiceCollectionExtensions
+{
+	extension(IServiceCollection serviceCollection)
+	{
+		internal IServiceCollection AddUserServices()
+		{
+			const string CollectionName = "users";
+
+			serviceCollection
+				.AddImplementationsOf<IUserIncluder>(IdentityInfrastructureReference.Assembly)
+				.AddImplementationsOf<IUsersSortTermer>(IdentityInfrastructureReference.Assembly);
+
+			serviceCollection.AddValidatedOptions<UserCacheOptions>(UserCacheOptions.SectionName);
+
+			serviceCollection.AddCollection<User, UserId>(CollectionName);
+
+			serviceCollection
+				.Decorate<IUserQueryRepository, UserCacheQueryRepository>()
+				.Decorate<IUserCommandRepository, UserCacheCommandRepository>();
+
+			BsonClassMap.TryRegisterClassMap<User>(cm =>
+			{
+				cm.MapIdMember(c => c.Id);
+
+				cm.MapMember(c => c.Id);
+				cm.MapMember(c => c.FirstName);
+				cm.MapMember(c => c.LastName);
+				cm.MapMember(c => c.Name);
+				cm.MapMember(c => c.Email);
+				cm.MapMember(c => c.PasswordHash);
+				cm.MapMember(c => c.IsEmailConfirmed);
+				cm.MapMember(c => c.ProfileImageUrl);
+				cm.MapDateTimeMember(c => c.CreatedAtUtc);
+				cm.MapDateTimeMember(c => c.UpdatedAtUtc);
+
+				cm.MapMemberWithoutSerialization(c => c.UserRoles);
+				cm.MapMemberWithoutSerialization(c => c.RefreshTokens);
+				cm.MapMemberWithoutSerialization(c => c.ForgotPasswordTokens);
+				cm.MapMemberWithoutSerialization(c => c.EmailConfirmationTokens);
+
+				cm.MapCreator(c => new User(
+					c.Id,
+					c.FirstName,
+					c.LastName,
+					c.Email,
+					c.Name,
+					c.PasswordHash,
+					c.IsEmailConfirmed,
+					c.ProfileImageUrl,
+					c.CreatedAtUtc,
+					c.UpdatedAtUtc));
+
+				cm.IgnoreExtraElements();
+			});
+
+			return serviceCollection;
+		}
+	}
+}

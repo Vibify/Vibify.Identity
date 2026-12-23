@@ -1,0 +1,25 @@
+using Vibify.Identity.Infrastructure.Features.RefreshTokens.Helpers.Repositories;
+using Vibify.Identity.Infrastructure.Tests.Features.RefreshTokens.Assertions;
+using Vibify.Identity.Infrastructure.Tests.Unit.Features.RefreshTokens.Utilities;
+
+namespace Vibify.Identity.Infrastructure.Tests.Unit.Features.RefreshTokens.Repositories;
+
+public class AddRefreshTokenCommandRepositoryUnitTests : BaseRefreshTokenInfrastructureCommandUnitTest
+{
+	private readonly RefreshTokenCommandRepository _repository;
+
+	public AddRefreshTokenCommandRepositoryUnitTests()
+	{
+		_repository = new(Collection, IncludeBuilderFactory);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldCallTheCollectionAddAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _repository.AddAsync(RefreshToken, CancellationToken);
+
+		// Assert
+		await Collection.ShouldHaveReceivedOneAddAsync(RefreshToken, CancellationToken);
+	}
+}

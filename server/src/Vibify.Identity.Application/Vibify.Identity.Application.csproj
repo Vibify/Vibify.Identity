@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\Vibify.Common.Application\Vibify.Common.Application.csproj" />
+    <ProjectReference Include="..\..\..\Common\Vibify.Common.Domain\Vibify.Common.Domain.csproj" />
+    <ProjectReference Include="..\Vibify.Identity.Domain\Vibify.Identity.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Users">
+    <Using Include="Vibify.Identity.Application.Features.Users.Abstractions" />
+    <Using Include="Vibify.Identity.Application.Features.Users.Extensions" />
+    <Using Include="Vibify.Identity.Application.Features.Users.Models" />
+    <Using Include="Vibify.Identity.Domain.Features.Users.Abstractions" />
+    <Using Include="Vibify.Identity.Domain.Features.Users.Models.Requests" />
+  </ItemGroup>
+
+  <ItemGroup Label="UserRoles">
+    <Using Include="Vibify.Identity.Domain.Features.UserRoles.Models.Requests" />
+  </ItemGroup>
+
+</Project>

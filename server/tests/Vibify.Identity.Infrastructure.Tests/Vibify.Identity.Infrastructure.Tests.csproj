@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\src\Services\Identity\Vibify.Identity.Infrastructure\Vibify.Identity.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\Common\Vibify.Common.Infrastructure.Tests\Vibify.Common.Infrastructure.Tests.csproj" />
+    <ProjectReference Include="..\Vibify.Identity.Tests\Vibify.Identity.Tests.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Users">
+    <Using Include="Vibify.Identity.Domain.Features.Users.Models.Entities" />
+    <Using Include="Vibify.Identity.Domain.Features.Users.Models.Requests" />
+    <Using Include="Vibify.Identity.Domain.Features.Users.Models.ValueObjects" />
+    <Using Include="Vibify.Identity.Tests.Features.Users.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="UserRoles">
+    <Using Include="Vibify.Identity.Domain.Features.UserRoles.Models.Entities" />
+    <Using Include="Vibify.Identity.Domain.Features.UserRoles.Models.Requests" />
+    <Using Include="Vibify.Identity.Domain.Features.UserRoles.Models.ValueObjects" />
+    <Using Include="Vibify.Identity.Tests.Features.UserRoles.Utilities" />
+  </ItemGroup>
+
+</Project>

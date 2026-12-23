@@ -1,0 +1,51 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\Vibify.Common.Infrastructure\Vibify.Common.Infrastructure.csproj" />
+    <ProjectReference Include="..\Vibify.Identity.Application\Vibify.Identity.Application.csproj" />
+    <ProjectReference Include="..\Vibify.Identity.Domain\Vibify.Identity.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Common">
+    <Using Include="Vibify.Identity.Domain.Features.Common.Models.Requests" />
+    <Using Include="Vibify.Identity.Infrastructure.Features.Common.Extensions" />
+  </ItemGroup>
+
+  <ItemGroup Label="Users">
+    <Using Include="Vibify.Identity.Domain.Features.Users.Models.Entities" />
+    <Using Include="Vibify.Identity.Domain.Features.Users.Models.Requests" />
+    <Using Include="Vibify.Identity.Domain.Features.Users.Models.Responses" />
+    <Using Include="Vibify.Identity.Domain.Features.Users.Models.ValueObjects" />
+    <Using Include="Vibify.Identity.Infrastructure.Features.Users.Abstractions" />
+    <Using Include="Vibify.Identity.Infrastructure.Features.Users.Extensions" />
+  </ItemGroup>
+
+  <ItemGroup Label="UserRoles">
+    <Using Include="Vibify.Identity.Domain.Features.UserRoles.Models.Entities" />
+    <Using Include="Vibify.Identity.Domain.Features.UserRoles.Models.Requests" />
+    <Using Include="Vibify.Identity.Domain.Features.UserRoles.Models.Responses" />
+    <Using Include="Vibify.Identity.Domain.Features.UserRoles.Models.ValueObjects" />
+    <Using Include="Vibify.Identity.Infrastructure.Features.UserRoles.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup Label="RefreshTokens">
+    <Using Include="Vibify.Identity.Domain.Features.RefreshTokens.Models.Entities" />
+    <Using Include="Vibify.Identity.Infrastructure.Features.RefreshTokens.Abstractions" />
+    <Using Include="Vibify.Identity.Infrastructure.Features.RefreshTokens.Extensions" />
+  </ItemGroup>
+
+  <ItemGroup Label="ForgotPasswordTokens">
+    <Using Include="Vibify.Identity.Domain.Features.ForgotPasswordTokens.Models.Entities" />
+    <Using Include="Vibify.Identity.Infrastructure.Features.ForgotPasswordTokens.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup Label="EmailConfirmationTokens">
+    <Using Include="Vibify.Identity.Domain.Features.EmailConfirmationTokens.Models.Entities" />
+    <Using Include="Vibify.Identity.Infrastructure.Features.EmailConfirmationTokens.Abstractions" />
+  </ItemGroup>
+
+</Project>

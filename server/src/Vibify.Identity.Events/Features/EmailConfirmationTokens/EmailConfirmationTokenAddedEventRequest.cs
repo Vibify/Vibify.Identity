@@ -1,0 +1,3 @@
+namespace Vibify.Identity.Events.Features.EmailConfirmationTokens;
+
+public record EmailConfirmationTokenAddedEventRequest(EmailConfirmationTokenEventRequest EmailConfirmationToken) : IEventRequest;

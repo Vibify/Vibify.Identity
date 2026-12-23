@@ -1,0 +1,4 @@
+namespace Vibify.Identity.Tests.Features.Users.DataAttributes.Password;
+
+[AttributeUsage(AttributeTargets.Method, AllowMultiple = true, Inherited = true)]
+public sealed class UserPasswordNullWithMessageDataAttribute : NullStringWithMessageDataAttribute;

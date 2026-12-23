@@ -1,0 +1,45 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <UserSecretsId>2d2c94e0-ad74-4c31-b0d3-655c0d1d6877</UserSecretsId>
+    <PreserveCompilationContext>true</PreserveCompilationContext>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\Vibify.Common.Presentation\Vibify.Common.Presentation.csproj" />
+    <ProjectReference Include="..\Vibify.Identity.Application\Vibify.Identity.Application.csproj" />
+    <ProjectReference Include="..\Vibify.Identity.Infrastructure\Vibify.Identity.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Remove="Features\**\Templates\*.cshtml" />
+    <EmbeddedResource Include="Features\**\Templates\*.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Features\EmailConfirmationTokens\Templates\Added.cshtml" />
+    <Content Include="Features\ForgotPasswordTokens\Templates\Added.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup Label="Common">
+    <Using Include="Vibify.Common.Domain.Features.AccessTokens.Models" />
+  </ItemGroup>
+
+  <ItemGroup Label="Users">
+    <Using Include="Vibify.Identity.Presentation.Features.Users.Abstractions" />
+    <Using Include="Vibify.Identity.Presentation.Features.Users.Models.Responses" />
+  </ItemGroup>
+
+  <ItemGroup Label="RefreshTokens">
+    <Using Include="Vibify.Identity.Presentation.Features.RefreshTokens.Models.Requests" />
+  </ItemGroup>
+
+  <ItemGroup Label="ForgotPasswordTokens">
+    <Using Include="Vibify.Identity.Presentation.Features.ForgotPasswordTokens.Models.Requests" />
+  </ItemGroup>
+
+  <ItemGroup Label="EmailConfirmationTokens">
+    <Using Include="Vibify.Identity.Presentation.Features.EmailConfirmationTokens.Models.Requests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,49 @@
+using Vibify.Common.Domain.Features.Guids.Abstractions;
+using Vibify.Common.Domain.Features.Mappers.Abstractions;
+using Vibify.Common.Events.Features.Events.Abstractions;
+using Vibify.Identity.Domain.Features.Common.Extensions;
+using Vibify.Identity.Domain.Features.ForgotPasswordTokens.Abstractions;
+using Vibify.Identity.Domain.Features.ForgotPasswordTokens.Models.Options;
+using Vibify.Identity.Domain.Tests.Features.ForgotPasswordTokens.Utilities;
+using Vibify.Identity.Tests.Features.ForgotPasswordTokens.Utilities;
+
+namespace Vibify.Identity.Domain.Tests.Unit.Features.ForgotPasswordTokens.Utilities;
+
+public abstract class BaseForgotPasswordTokenDomainCommandUnitTest : BaseForgotPasswordTokenCommandTest
+{
+	protected IApplicationMapper Mapper { get; }
+
+	protected IGuidProvider GuidProvider { get; }
+
+	protected IEventPublisher EventPublisher { get; }
+
+	protected IUserCommandRepository Repository { get; }
+
+	protected IDateTimeProvider DateTimeProvider { get; }
+
+	protected IForgotPasswordTokenFactory Factory { get; }
+
+	protected IUserIncludeBuilderFactory IncludeBuilderFactory { get; }
+
+	protected IForgotPasswordTokenEmailSender EmailSender { get; }
+
+	protected ForgotPasswordTokenOptions ForgotPasswordTokenOptions { get; }
+
+	protected IForgotPasswordTokenCommandRepository ForgotPasswordTokenRepository { get; }
+
+	protected BaseForgotPasswordTokenDomainCommandUnitTest() : base(IdentityMockFactory.CreatePasswordHasher())
+	{
+		Mapper = MockFactory.CreateMapper(IdentityDomainReference.Assembly);
+		GuidProvider = DomainMockFactory.CreateGuidProvider();
+		EventPublisher = DomainMockFactory.CreateEventPublisher();
+		Repository = UserDomainMockFactory.CreateCommandRepository();
+		DateTimeProvider = DomainMockFactory.CreateDateTimeProvider();
+		Factory = ForgotPasswordTokenDomainMockFactory.CreateFactory();
+		IncludeBuilderFactory = UserDomainMockFactory.CreateIncludeBuilderFactory();
+		EmailSender = ForgotPasswordTokenDomainMockFactory.CreateEmailSender();
+		ForgotPasswordTokenOptions = ForgotPasswordTokenDomainMockFactory.CreateOptions();
+		ForgotPasswordTokenRepository = ForgotPasswordTokenDomainMockFactory.CreateCommandRepository();
+
+		PasswordHasher.ClearCalls();
+	}
+}

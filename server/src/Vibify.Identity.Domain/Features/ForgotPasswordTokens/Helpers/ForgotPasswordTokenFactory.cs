@@ -1,0 +1,34 @@
+using Vibify.Common.Domain.Features.Guids.Abstractions;
+using Vibify.Identity.Domain.Features.ForgotPasswordTokens.Models.Options;
+
+namespace Vibify.Identity.Domain.Features.ForgotPasswordTokens.Helpers;
+
+internal class ForgotPasswordTokenFactory : IForgotPasswordTokenFactory
+{
+	private readonly IGuidProvider _guidProvider;
+	private readonly IDateTimeProvider _dateTimeProvider;
+	private readonly ForgotPasswordTokenOptions _forgotPasswordTokenOptions;
+
+	public ForgotPasswordTokenFactory(
+		IGuidProvider guidProvider,
+		IDateTimeProvider dateTimeProvider,
+		ForgotPasswordTokenOptions forgotPasswordTokenOptions)
+	{
+		_guidProvider = guidProvider;
+		_dateTimeProvider = dateTimeProvider;
+		_forgotPasswordTokenOptions = forgotPasswordTokenOptions;
+	}
+
+	public ForgotPasswordToken Create(UserId id)
+	{
+		var value = _guidProvider.NewStringGuid();
+		var expiresAt = _dateTimeProvider.GetOffsetUtcNow(_forgotPasswordTokenOptions.LifetimeSeconds);
+		var utcNow = _dateTimeProvider.GetOffsetUtcNow();
+		var forgotPasswordToken = new ForgotPasswordToken(
+			new(id, value),
+			expiresAt,
+			utcNow);
+
+		return forgotPasswordToken;
+	}
+}

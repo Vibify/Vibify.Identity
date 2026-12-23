@@ -1,0 +1,4 @@
+namespace Vibify.Identity.Infrastructure.Features.ForgotPasswordTokens.Abstractions;
+
+public interface IForgotPasswordTokenIncluderFactory
+	: IIncluderFactory<IdentityIncludeType, IdentityDestinationType, IdentityIncludeDescriptor, IForgotPasswordTokenIncluder, ForgotPasswordToken>;

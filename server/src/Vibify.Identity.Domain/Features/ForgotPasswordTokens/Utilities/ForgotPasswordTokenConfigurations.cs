@@ -1,0 +1,7 @@
+namespace Vibify.Identity.Domain.Features.ForgotPasswordTokens.Utilities;
+
+public static class ForgotPasswordTokenConfigurations
+{
+	public const int ValueMinLength = 7;
+	public const int ValueMaxLength = 100;
+}

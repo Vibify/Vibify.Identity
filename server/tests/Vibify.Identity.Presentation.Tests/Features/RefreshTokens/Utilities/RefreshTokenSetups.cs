@@ -1,0 +1,32 @@
+using Vibify.Identity.Domain.Features.RefreshTokens.Models.ValueObjects;
+using Vibify.Identity.Presentation.Features.RefreshTokens.Controllers.v1;
+
+namespace Vibify.Identity.Presentation.Tests.Features.RefreshTokens.Utilities;
+
+public static class RefreshTokenSetups
+{
+	extension(IServiceProvider serviceProvider)
+	{
+		public RefreshTokenCommandController GetRefreshTokenCommandController()
+		{
+			return serviceProvider.GetRequiredService<RefreshTokenCommandController>();
+		}
+	}
+
+	extension(IServiceScope serviceScope)
+	{
+		public RefreshTokenCommandController GetRefreshTokenCommandController()
+		{
+			return serviceScope.ServiceProvider.GetRefreshTokenCommandController();
+		}
+
+		public async Task<RefreshToken?> GetByIdAsync(
+			RefreshTokenCookieApiResponse response,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetByIdAsync(
+				new RefreshTokenId(new(response.IdCookie.GetStringValue()), response.ValueCookie.GetStringValue()),
+				cancellationToken);
+		}
+	}
+}

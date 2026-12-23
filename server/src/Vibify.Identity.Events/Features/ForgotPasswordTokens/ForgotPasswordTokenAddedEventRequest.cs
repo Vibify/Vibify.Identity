@@ -1,0 +1,3 @@
+namespace Vibify.Identity.Events.Features.ForgotPasswordTokens;
+
+public record ForgotPasswordTokenAddedEventRequest(ForgotPasswordTokenEventRequest ForgotPasswordToken) : IEventRequest;

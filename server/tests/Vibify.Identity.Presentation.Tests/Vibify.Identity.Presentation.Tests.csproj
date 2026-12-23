@@ -1,0 +1,60 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\Vibify.Common.Application.Tests\Vibify.Common.Application.Tests.csproj" />
+    <ProjectReference Include="..\..\..\Common\Vibify.Common.Presentation.Tests\Vibify.Common.Presentation.Tests.csproj" />
+    <ProjectReference Include="..\Vibify.Identity.Tests\Vibify.Identity.Tests.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Common">
+    <Using Include="Vibify.Common.Domain.Features.ValueObjects.Models" />
+    <Using Include="Vibify.Common.Domain.Features.AccessTokens.Models" />
+    <Using Include="Vibify.Identity.Tests.Features.Common.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="Users">
+    <Using Include="Vibify.Identity.Domain.Features.Users.Models.Entities" />
+    <Using Include="Vibify.Identity.Domain.Features.Users.Models.ValueObjects" />
+    <Using Include="Vibify.Identity.Events.Features.Users" />
+    <Using Include="Vibify.Identity.Presentation.Features.Users.Models.Requests" />
+    <Using Include="Vibify.Identity.Presentation.Features.Users.Models.Responses" />
+    <Using Include="Vibify.Identity.Presentation.Tests.Features.Users.Assertions" />
+    <Using Include="Vibify.Identity.Presentation.Tests.Features.Users.Utilities" />
+    <Using Include="Vibify.Identity.Tests.Features.Users.Assertions" />
+    <Using Include="Vibify.Identity.Tests.Features.Users.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="UserRoles">
+    <Using Include="Vibify.Identity.Domain.Features.UserRoles.Models.Entities" />
+    <Using Include="Vibify.Identity.Presentation.Features.UserRoles.Models.Requests" />
+    <Using Include="Vibify.Identity.Presentation.Features.UserRoles.Models.Responses" />
+    <Using Include="Vibify.Identity.Presentation.Tests.Features.UserRoles.Assertions" />
+    <Using Include="Vibify.Identity.Tests.Features.UserRoles.Assertions" />
+    <Using Include="Vibify.Identity.Tests.Features.UserRoles.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="RefreshTokens">
+    <Using Include="Vibify.Identity.Domain.Features.RefreshTokens.Models.Entities" />
+    <Using Include="Vibify.Identity.Presentation.Features.RefreshTokens.Models.Requests" />
+    <Using Include="Vibify.Identity.Presentation.Tests.Features.RefreshTokens.Assertions" />
+    <Using Include="Vibify.Identity.Presentation.Tests.Features.RefreshTokens.Models" />
+    <Using Include="Vibify.Identity.Tests.Features.RefreshTokens.Assertions" />
+    <Using Include="Vibify.Identity.Tests.Features.RefreshTokens.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="ForgotPasswordTokens">
+    <Using Include="Vibify.Identity.Presentation.Features.ForgotPasswordTokens.Models.Requests" />
+    <Using Include="Vibify.Identity.Presentation.Tests.Features.ForgotPasswordTokens.Assertions" />
+    <Using Include="Vibify.Identity.Tests.Features.ForgotPasswordTokens.Assertions" />
+    <Using Include="Vibify.Identity.Tests.Features.ForgotPasswordTokens.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="EmailConfirmationTokens">
+    <Using Include="Vibify.Identity.Domain.Features.EmailConfirmationTokens.Models.Entities" />
+    <Using Include="Vibify.Identity.Presentation.Features.EmailConfirmationTokens.Models.Requests" />
+    <Using Include="Vibify.Identity.Presentation.Tests.Features.EmailConfirmationTokens.Assertions" />
+    <Using Include="Vibify.Identity.Tests.Features.EmailConfirmationTokens.Assertions" />
+    <Using Include="Vibify.Identity.Tests.Features.EmailConfirmationTokens.Utilities" />
+  </ItemGroup>
+
+</Project>

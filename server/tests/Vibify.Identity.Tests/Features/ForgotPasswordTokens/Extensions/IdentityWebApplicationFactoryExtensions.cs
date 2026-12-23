@@ -1,0 +1,17 @@
+using Vibify.Identity.Tests.Features.ForgotPasswordTokens.Abstractions;
+using Vibify.Identity.Tests.Features.ForgotPasswordTokens.Helpers;
+
+namespace Vibify.Identity.Tests.Features.ForgotPasswordTokens.Extensions;
+
+public static class IdentityWebApplicationFactoryExtensions
+{
+	extension(IdentityWebApplicationFactory webApplicationFactory)
+	{
+		public IForgotPasswordTokenEventClient CreateForgotPasswordTokenEventClient()
+		{
+			var eventClient = webApplicationFactory.Services.GetEventClient();
+
+			return new ForgotPasswordTokenEventClient(eventClient);
+		}
+	}
+}

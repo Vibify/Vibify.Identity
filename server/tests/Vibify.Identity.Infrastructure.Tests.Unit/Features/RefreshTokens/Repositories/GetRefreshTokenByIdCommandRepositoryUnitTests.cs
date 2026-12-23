@@ -1,0 +1,76 @@
+using Vibify.Identity.Domain.Features.RefreshTokens.Models.Requests;
+using Vibify.Identity.Infrastructure.Features.RefreshTokens.Helpers.Repositories;
+using Vibify.Identity.Infrastructure.Tests.Features.RefreshTokens.Assertions;
+using Vibify.Identity.Infrastructure.Tests.Features.RefreshTokens.Utilities;
+using Vibify.Identity.Infrastructure.Tests.Unit.Features.RefreshTokens.Utilities;
+
+namespace Vibify.Identity.Infrastructure.Tests.Unit.Features.RefreshTokens.Repositories;
+
+public class GetRefreshTokenByIdCommandRepositoryUnitTests : BaseRefreshTokenInfrastructureCommandUnitTest
+{
+	private readonly RefreshTokenInclude _include;
+
+	private readonly RefreshTokenCommandRepository _repository;
+
+	public GetRefreshTokenByIdCommandRepositoryUnitTests()
+	{
+		_include = IncludeBuilderFactory.Create().WithUser().Build();
+
+		_repository = new(Collection, IncludeBuilderFactory);
+
+		Collection.SetupAggregateFluent(RefreshTokenId, Fluent);
+		Fluent.SetupInclude(RefreshTokenId, _include);
+		Fluent.SetupMatch(RefreshTokenId);
+		Fluent.SetupFirstOrDefaultAsync(RefreshTokenId, RefreshToken, CancellationToken);
+	}
+
+	[Fact]
+	public async Task GetByIdAsync_ShouldReturnResponse_WhenCommandIsValid()
+	{
+		// Act
+		var response = await _repository.GetByIdAsync(RefreshTokenId, _include, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(RefreshTokenId, RefreshToken);
+	}
+
+	[Fact]
+	public async Task GetByIdAsync_ShouldCallTheCollectionAggregateFluent_WhenCommandIsValid()
+	{
+		// Act
+		await _repository.GetByIdAsync(RefreshTokenId, _include, CancellationToken);
+
+		// Assert
+		Collection.ShouldHaveReceivedOneAggregateFluent(RefreshTokenId);
+	}
+
+	[Fact]
+	public async Task GetByIdAsync_ShouldCallTheFluentInclude_WhenCommandIsValid()
+	{
+		// Act
+		await _repository.GetByIdAsync(RefreshTokenId, _include, CancellationToken);
+
+		// Assert
+		Fluent.ShouldHaveReceivedOneInclude(RefreshTokenId, _include);
+	}
+
+	[Fact]
+	public async Task GetByIdAsync_ShouldCallTheFluentMatch_WhenCommandIsValid()
+	{
+		// Act
+		await _repository.GetByIdAsync(RefreshTokenId, _include, CancellationToken);
+
+		// Assert
+		Fluent.ShouldHaveReceivedOneMatch(RefreshTokenId);
+	}
+
+	[Fact]
+	public async Task GetByIdAsync_ShouldCallTheFluentFirstOrDefaultAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _repository.GetByIdAsync(RefreshTokenId, _include, CancellationToken);
+
+		// Assert
+		await Fluent.ShouldHaveReceivedOneFirstOrDefaultAsync(RefreshTokenId, CancellationToken);
+	}
+}

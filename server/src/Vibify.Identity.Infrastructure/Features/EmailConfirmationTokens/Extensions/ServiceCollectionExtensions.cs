@@ -1,0 +1,41 @@
+using Vibify.Identity.Domain.Features.EmailConfirmationTokens.Models.Options;
+using Vibify.Identity.Domain.Features.EmailConfirmationTokens.Models.ValueObjects;
+
+namespace Vibify.Identity.Infrastructure.Features.EmailConfirmationTokens.Extensions;
+
+internal static class ServiceCollectionExtensions
+{
+	extension(IServiceCollection serviceCollection)
+	{
+		internal IServiceCollection AddEmailConfirmationTokenServices()
+		{
+			const string CollectionName = "email_confirmation_tokens";
+
+			serviceCollection.AddValidatedOptions<EmailConfirmationTokenOptions>(EmailConfirmationTokenOptions.SectionName);
+
+			serviceCollection.AddImplementationsOf<IEmailConfirmationTokenIncluder>(IdentityInfrastructureReference.Assembly);
+
+			serviceCollection.AddCollection<EmailConfirmationToken, EmailConfirmationTokenId>(CollectionName);
+
+			BsonClassMap.TryRegisterClassMap<EmailConfirmationToken>(cm =>
+			{
+				cm.MapIdMember(c => c.Id);
+
+				cm.MapMember(c => c.Id);
+				cm.MapDateTimeMember(c => c.ExpiresAtUtc);
+				cm.MapDateTimeMember(c => c.CreatedAtUtc);
+
+				cm.MapMemberWithoutSerialization(c => c.User);
+
+				cm.MapCreator(c => new EmailConfirmationToken(
+					c.Id,
+					c.ExpiresAtUtc,
+					c.CreatedAtUtc));
+
+				cm.IgnoreExtraElements();
+			});
+
+			return serviceCollection;
+		}
+	}
+}

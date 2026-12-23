@@ -1,0 +1,3 @@
+namespace Vibify.Identity.Domain.Features.EmailConfirmationTokens.Models.Requests;
+
+public record AddEmailConfirmationTokenCommand(Name Name);

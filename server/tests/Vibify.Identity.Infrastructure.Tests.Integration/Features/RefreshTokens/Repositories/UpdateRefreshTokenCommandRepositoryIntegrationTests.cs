@@ -1,0 +1,31 @@
+using Vibify.Identity.Infrastructure.Tests.Integration.Features.RefreshTokens.Utilities;
+using Vibify.Identity.Tests.Features.RefreshTokens.Assertions;
+
+namespace Vibify.Identity.Infrastructure.Tests.Integration.Features.RefreshTokens.Repositories;
+
+public class UpdateRefreshTokenCommandRepositoryIntegrationTests : BaseRefreshTokenInfrastructureCommandIntegrationTest
+{
+	public UpdateRefreshTokenCommandRepositoryIntegrationTests(IdentityWebApplicationFactory webApplicationFactory)
+		: base(webApplicationFactory)
+	{
+	}
+
+	public override async Task InitializeAsync()
+	{
+		await ServiceScope.SetupUpdateRefreshTokenAsync(User, RefreshToken, CancellationToken);
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldUpdateRefreshToken_WhenCommandIsValid()
+	{
+		// Arrange
+		var updatedRefreshToken = RefreshTokenBuilderFactory.Create(User).WithValue(RefreshTokenId).Build();
+
+		// Act
+		await Repository.UpdateAsync(updatedRefreshToken, CancellationToken);
+		var refreshToken = await ServiceScope.GetByIdAsync(RefreshTokenId, CancellationToken);
+
+		// Assert
+		refreshToken.ShouldSatisfy(updatedRefreshToken);
+	}
+}

@@ -1,4 +1,0 @@
-namespace InstaConnect.Identity.Infrastructure.Features.ForgotPasswordTokens.Abstractions;
-
-public interface IForgotPasswordTokenIncluderFactory
-	: IIncluderFactory<IdentityIncludeType, IdentityDestinationType, IdentityIncludeDescriptor, IForgotPasswordTokenIncluder, ForgotPasswordToken>;

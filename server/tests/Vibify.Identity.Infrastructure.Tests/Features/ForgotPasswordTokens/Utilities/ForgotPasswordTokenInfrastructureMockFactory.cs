@@ -1,0 +1,16 @@
+using Vibify.Identity.Infrastructure.Features.ForgotPasswordTokens.Abstractions;
+
+namespace Vibify.Identity.Infrastructure.Tests.Features.ForgotPasswordTokens.Utilities;
+
+public static class ForgotPasswordTokenInfrastructureMockFactory
+{
+	public static IForgotPasswordTokenCollection CreateCollection()
+	{
+		return Mocker.Mock<IForgotPasswordTokenCollection>();
+	}
+
+	public static IForgotPasswordTokenFluent CreateFluent()
+	{
+		return Mocker.Mock<IForgotPasswordTokenFluent>();
+	}
+}

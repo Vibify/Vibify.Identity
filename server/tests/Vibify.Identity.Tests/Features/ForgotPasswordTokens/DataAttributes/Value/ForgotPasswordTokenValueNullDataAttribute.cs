@@ -1,0 +1,6 @@
+namespace Vibify.Identity.Tests.Features.ForgotPasswordTokens.DataAttributes.Value;
+
+[AttributeUsage(AttributeTargets.Method, AllowMultiple = true, Inherited = true)]
+public sealed class ForgotPasswordTokenValueNullDataAttribute : NullStringDataAttribute
+{
+}

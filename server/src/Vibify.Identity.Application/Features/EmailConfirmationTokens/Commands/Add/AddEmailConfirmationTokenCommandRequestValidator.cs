@@ -1,0 +1,12 @@
+namespace Vibify.Identity.Application.Features.EmailConfirmationTokens.Commands.Add;
+
+public class AddEmailConfirmationTokenCommandRequestValidator : AbstractValidator<AddEmailConfirmationTokenCommandRequest>
+{
+	public AddEmailConfirmationTokenCommandRequestValidator()
+	{
+		RuleFor(r => r.Name)
+			.NotEmptyWithMessage()
+			.UserNameMinLengthWithMessage()
+			.UserNameMaxLengthWithMessage();
+	}
+}

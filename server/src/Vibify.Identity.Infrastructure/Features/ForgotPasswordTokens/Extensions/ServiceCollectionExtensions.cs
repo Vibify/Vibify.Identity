@@ -1,0 +1,41 @@
+using Vibify.Identity.Domain.Features.ForgotPasswordTokens.Models.Options;
+using Vibify.Identity.Domain.Features.ForgotPasswordTokens.Models.ValueObjects;
+
+namespace Vibify.Identity.Infrastructure.Features.ForgotPasswordTokens.Extensions;
+
+internal static class ServiceCollectionExtensions
+{
+	extension(IServiceCollection serviceCollection)
+	{
+		internal IServiceCollection AddForgotPasswordTokenServices()
+		{
+			const string CollectionName = "forgot_password_tokens";
+
+			serviceCollection.AddValidatedOptions<ForgotPasswordTokenOptions>(ForgotPasswordTokenOptions.SectionName);
+
+			serviceCollection.AddImplementationsOf<IForgotPasswordTokenIncluder>(IdentityInfrastructureReference.Assembly);
+
+			serviceCollection.AddCollection<ForgotPasswordToken, ForgotPasswordTokenId>(CollectionName);
+
+			BsonClassMap.TryRegisterClassMap<ForgotPasswordToken>(cm =>
+			{
+				cm.MapIdMember(c => c.Id);
+
+				cm.MapMember(c => c.Id);
+				cm.MapDateTimeMember(c => c.ExpiresAtUtc);
+				cm.MapDateTimeMember(c => c.CreatedAtUtc);
+
+				cm.MapMemberWithoutSerialization(c => c.User);
+
+				cm.MapCreator(c => new ForgotPasswordToken(
+					c.Id,
+					c.ExpiresAtUtc,
+					c.CreatedAtUtc));
+
+				cm.IgnoreExtraElements();
+			});
+
+			return serviceCollection;
+		}
+	}
+}

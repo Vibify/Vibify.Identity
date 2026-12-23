@@ -1,0 +1,3 @@
+namespace Vibify.Identity.Infrastructure.Features.EmailConfirmationTokens.Abstractions;
+
+public interface IEmailConfirmationTokenIncluder : IIncluder<EmailConfirmationToken, IdentityIncludeType, IdentityDestinationType>;

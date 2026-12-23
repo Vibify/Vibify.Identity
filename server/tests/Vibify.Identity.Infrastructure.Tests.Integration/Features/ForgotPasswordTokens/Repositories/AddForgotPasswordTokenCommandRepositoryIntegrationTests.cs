@@ -1,0 +1,27 @@
+using Vibify.Identity.Tests.Features.ForgotPasswordTokens.Assertions;
+
+namespace Vibify.Identity.Infrastructure.Tests.Integration.Features.ForgotPasswordTokens.Repositories;
+
+public class AddForgotPasswordTokenCommandRepositoryIntegrationTests : BaseForgotPasswordTokenInfrastructureCommandIntegrationTest
+{
+	public AddForgotPasswordTokenCommandRepositoryIntegrationTests(IdentityWebApplicationFactory webApplicationFactory)
+		: base(webApplicationFactory)
+	{
+	}
+
+	public override async Task InitializeAsync()
+	{
+		await ServiceScope.SetupAddForgotPasswordTokenAsync(User, CancellationToken);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldAddForgotPasswordToken_WhenCommandIsValid()
+	{
+		// Act
+		await Repository.AddAsync(ForgotPasswordToken, CancellationToken);
+		var forgotPasswordToken = await ServiceScope.GetByIdAsync(ForgotPasswordTokenId, CancellationToken);
+
+		// Assert
+		forgotPasswordToken.ShouldSatisfy(ForgotPasswordToken);
+	}
+}
