@@ -1,11 +1,14 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <PackageReference Include="Vibify.Common.Infrastructure" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="BCrypt.Net-Next" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Common\Vibify.Common.Infrastructure\Vibify.Common.Infrastructure.csproj" />
     <ProjectReference Include="..\Vibify.Identity.Application\Vibify.Identity.Application.csproj" />
     <ProjectReference Include="..\Vibify.Identity.Domain\Vibify.Identity.Domain.csproj" />
   </ItemGroup>

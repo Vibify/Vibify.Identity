@@ -1,6 +1,6 @@
-using Vibify.Identity.Domain.Features.Users.Utilities;
-
 using Microsoft.AspNetCore.Http;
+
+using Vibify.Identity.Domain.Features.Users.Utilities;
 
 namespace Vibify.Identity.Application.Features.Users.Extensions;
 

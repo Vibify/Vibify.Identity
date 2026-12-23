@@ -1,6 +1,6 @@
-using Vibify.Identity.Domain.Features.UserRoles.Models.Responses;
-
 using Microsoft.Extensions.DependencyInjection;
+
+using Vibify.Identity.Domain.Features.UserRoles.Models.Responses;
 
 namespace Vibify.Identity.Infrastructure.Tests.Features.UserRoles.Utilities;
 

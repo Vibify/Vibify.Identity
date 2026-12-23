@@ -1,7 +1,7 @@
+using MassTransit;
+
 using Vibify.Common.Infrastructure.Features.Events.Extensions;
 using Vibify.Identity.Events.Features.Users;
-
-using MassTransit;
 
 namespace Vibify.Identity.Infrastructure.Features.Users.Extensions;
 

@@ -1,10 +1,10 @@
+using Microsoft.AspNetCore.Authorization;
+
 using Vibify.Identity.Application.Features.Users.Commands.Add;
 using Vibify.Identity.Application.Features.Users.Commands.Delete;
 using Vibify.Identity.Application.Features.Users.Commands.Update;
 using Vibify.Identity.Presentation.Features.Users.Models.Requests;
 using Vibify.Identity.Presentation.Features.Users.Utilities;
-
-using Microsoft.AspNetCore.Authorization;
 
 namespace Vibify.Identity.Presentation.Features.Users.Controllers.v1;
 

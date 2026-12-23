@@ -1,13 +1,16 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Common\Vibify.Common.Domain.Tests\Vibify.Common.Domain.Tests.csproj" />
+    <PackageReference Include="Vibify.Common.Domain.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Vibify.Identity.Tests\Vibify.Identity.Tests.csproj" />
   </ItemGroup>
 
   <ItemGroup Label="Common">
-    <Using Include="Vibify.Identity.Domain.Features.Common.Helpers" />
     <Using Include="Microsoft.Extensions.Options" />
+    <Using Include="Vibify.Identity.Domain.Features.Common.Helpers" />
   </ItemGroup>
 
   <ItemGroup Label="Users">

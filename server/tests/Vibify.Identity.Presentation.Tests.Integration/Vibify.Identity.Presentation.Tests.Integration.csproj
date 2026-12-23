@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\src\Services\Identity\Vibify.Identity.Presentation\Vibify.Identity.Presentation.csproj" />
+    <ProjectReference Include="..\..\src\Vibify.Identity.Presentation\Vibify.Identity.Presentation.csproj" />
     <ProjectReference Include="..\Vibify.Identity.Presentation.Tests\Vibify.Identity.Presentation.Tests.csproj" />
   </ItemGroup>
 

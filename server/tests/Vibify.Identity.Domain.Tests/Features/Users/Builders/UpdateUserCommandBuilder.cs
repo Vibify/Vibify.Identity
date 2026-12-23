@@ -1,6 +1,6 @@
-using Vibify.Common.Tests.Features.DataAttributes.FormFiles.Base;
-
 using Microsoft.AspNetCore.Http;
+
+using Vibify.Common.Tests.Features.DataAttributes.FormFiles.Base;
 
 namespace Vibify.Identity.Domain.Tests.Features.Users.Builders;
 

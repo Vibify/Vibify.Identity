@@ -1,9 +1,9 @@
+using Microsoft.AspNetCore.Authorization;
+
 using Vibify.Identity.Application.Features.UserRoles.Queries.GetAll;
 using Vibify.Identity.Presentation.Features.UserRoles.Models.Requests;
 using Vibify.Identity.Presentation.Features.UserRoles.Models.Responses;
 using Vibify.Identity.Presentation.Features.UserRoles.Utilities;
-
-using Microsoft.AspNetCore.Authorization;
 
 namespace Vibify.Identity.Presentation.Features.UserRoles.Controllers.v1;
 

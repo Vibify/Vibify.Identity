@@ -1,7 +1,7 @@
+using Microsoft.AspNetCore.SignalR;
+
 using Vibify.Identity.Domain.Features.Users.Abstractions;
 using Vibify.Identity.Domain.Features.Users.Models.Requests;
-
-using Microsoft.AspNetCore.SignalR;
 
 namespace Vibify.Identity.Presentation.Features.Users.Helpers;
 

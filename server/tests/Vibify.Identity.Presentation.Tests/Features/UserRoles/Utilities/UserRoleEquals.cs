@@ -1,3 +1,5 @@
+using MongoDB.Driver;
+
 using Vibify.Identity.Application.Features.UserRoles.Commands.Add;
 using Vibify.Identity.Application.Features.UserRoles.Commands.Delete;
 using Vibify.Identity.Application.Features.UserRoles.Queries.GetAll;
@@ -7,8 +9,6 @@ using Vibify.Identity.Domain.Features.Users.Models.Requests;
 using Vibify.Identity.Events.Features.UserRoles;
 using Vibify.Identity.Presentation.Features.Users.Abstractions;
 using Vibify.Identity.Presentation.Tests.Features.UserRoles.Utilities;
-
-using MongoDB.Driver;
 
 namespace Vibify.Identity.Presentation.Tests.Features.UserRoles.Utilities;
 

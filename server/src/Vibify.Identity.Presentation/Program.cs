@@ -8,6 +8,8 @@ using Vibify.Identity.Presentation.Features.Common.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Host.UseSecrets();
+
 builder.Services
 	.AddDomain()
 	.AddApplication()

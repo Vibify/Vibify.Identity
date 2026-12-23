@@ -1,3 +1,6 @@
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
+
 using Vibify.Common.Domain.Features.Mappers.Extensions;
 using Vibify.Common.Domain.Features.Validations.Extensions;
 using Vibify.Common.Infrastructure.Features.AccessTokens.Extensions;
@@ -18,9 +21,6 @@ using Vibify.Identity.Infrastructure.Features.Common.Models.Options;
 using Vibify.Identity.Infrastructure.Features.EmailConfirmationTokens.Extensions;
 using Vibify.Identity.Infrastructure.Features.ForgotPasswordTokens.Extensions;
 using Vibify.Identity.Infrastructure.Features.UserRoles.Extensions;
-
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.Extensions.Configuration;
 
 namespace Vibify.Identity.Infrastructure.Features.Common.Extensions;
 

@@ -1,6 +1,6 @@
-using Vibify.Identity.Infrastructure.Features.Common.Models.Options;
-
 using Microsoft.AspNetCore.Hosting;
+
+using Vibify.Identity.Infrastructure.Features.Common.Models.Options;
 
 namespace Vibify.Identity.Tests.Features.Common.Extensions;
 
