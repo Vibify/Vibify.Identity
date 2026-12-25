@@ -28,7 +28,7 @@ This builds Identity from source and starts one each of MongoDB, Redis, Kafka an
 | Identity | http://localhost:8081 |
 | MongoDB, Redis, Kafka | localhost:27017, localhost:6379, localhost:9094 (user and password `vibify`) |
 
-The service repositories share these ports, so stop one stack before starting another. To run the whole platform, use [Vibify.Infrastructure](https://github.com/Vibify/Vibify.Infrastructure).
+The service repositories share these ports, so stop one stack before starting another. To run the whole platform, use [the full stack in Vibify.Common](https://github.com/Vibify/Vibify.Common/tree/master/infrastructure).
 
 ## Development
 
@@ -59,12 +59,11 @@ Push a `server-v<version>` tag, for example `server-v1.1.0`. CI then publishes t
 
 | Repository | Purpose |
 |---|---|
-| [Vibify.Common](https://github.com/Vibify/Vibify.Common) | Shared building blocks and test helpers, published as NuGet packages |
+| [Vibify.Common](https://github.com/Vibify/Vibify.Common) | Shared building blocks and test helpers, published as NuGet packages, and the Docker Compose stacks that run the platform |
 | [Vibify.Posts](https://github.com/Vibify/Vibify.Posts) | Posts, comments and likes |
 | [Vibify.Chats](https://github.com/Vibify/Vibify.Chats) | Chats and real-time messaging (SignalR) |
 | [Vibify.Follows](https://github.com/Vibify/Vibify.Follows) | Follower relationships and real-time follow notifications (SignalR) |
 | [Vibify.Gateway](https://github.com/Vibify/Vibify.Gateway) | The nginx gateway in front of all Vibify services |
-| [Vibify.Infrastructure](https://github.com/Vibify/Vibify.Infrastructure) | Docker Compose stacks that run the Vibify platform |
 
 ## License
 
