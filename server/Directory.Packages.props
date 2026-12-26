@@ -4,7 +4,7 @@
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
   <PropertyGroup Label="Vibify">
-    <VibifyCommonVersion>1.0.3</VibifyCommonVersion>
+    <VibifyCommonVersion>1.0.4</VibifyCommonVersion>
   </PropertyGroup>
   <ItemGroup Label="Vibify">
     <PackageVersion Include="Vibify.Common.Application" Version="$(VibifyCommonVersion)" />
